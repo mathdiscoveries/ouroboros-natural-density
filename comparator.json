@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "NaturalDensityOne.collatz_shortcut_natural_density_one",
+    "NaturalDensityOne.collatz_raw_natural_density_one",
+    "NaturalDensityOne.ouroboros_shortcut_natural_density_one",
+    "NaturalDensityOne.ouroboros_raw_natural_density_one"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "NaturalDensityOne.collatzRaw",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else 3 * n + 1"
+    },
+    {
+      "kind": "def",
+      "name": "NaturalDensityOne.collatzShortcut",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else (3 * n + 1) / 2"
+    },
+    {
+      "kind": "def",
+      "name": "NaturalDensityOne.ouroRaw",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else n % 10 * n + 1"
+    },
+    {
+      "kind": "def",
+      "name": "NaturalDensityOne.ouroShortcut",
+      "type": "ℕ → ℕ",
+      "value": "fun (n : ℕ) => if n % 2 = 0 then n / 2 else (n % 10 * n + 1) / 2"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "NaturalDensityOne.collatzRaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.collatzRaw",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.collatzShortcut",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.collatzShortcut",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.collatz_raw_natural_density_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.collatz_shortcut_natural_density_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroRaw",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroRaw",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroShortcut",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroShortcut",
+      "details": [
+        "HMod.hMod",
+        "HMod.hMod at Nat"
+      ],
+      "kind": "modulo_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroboros_raw_natural_density_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "NaturalDensityOne.ouroboros_shortcut_natural_density_one",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Real"
+      ],
+      "kind": "division_operator"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "theorems": [
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "NaturalDensityOne.collatz_raw_natural_density_one",
+      "statement": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => ↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), ↑(NaturalDensityOne.collatzRaw^[k] n) ≤ f n}.card / ↑N) Filter.atTop (nhds 1)",
+      "statement_sha256": "17ca472637eec4300c14cf593a8e210002ecdaccc6e1b9044c5ab859bf3bf85e",
+      "statement_typed": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => (↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), (↑(NaturalDensityOne.collatzRaw^[k] n) : ℝ) ≤ f n}.card : ℝ) / (↑N : ℝ)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "NaturalDensityOne.collatz_shortcut_natural_density_one",
+      "statement": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => ↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), ↑(NaturalDensityOne.collatzShortcut^[k] n) ≤ f n}.card / ↑N) Filter.atTop (nhds 1)",
+      "statement_sha256": "383c4f78ea5030ddd5e28106f5bcf4e03419b0b2699256bc53d4155d1651dbed",
+      "statement_typed": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => (↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), (↑(NaturalDensityOne.collatzShortcut^[k] n) : ℝ) ≤ f n}.card : ℝ) / (↑N : ℝ)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "NaturalDensityOne.ouroboros_raw_natural_density_one",
+      "statement": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => ↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), ↑(NaturalDensityOne.ouroRaw^[k] n) ≤ f n}.card / ↑N) Filter.atTop (nhds 1)",
+      "statement_sha256": "a9213fed8d69c461f6019a9a7c5f8420b1d9da54eafda83750407140cade3985",
+      "statement_typed": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => (↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), (↑(NaturalDensityOne.ouroRaw^[k] n) : ℝ) ≤ f n}.card : ℝ) / (↑N : ℝ)) Filter.atTop (nhds 1)"
+    },
+    {
+      "cast_targets": [
+        "Nat.cast : ℕ → ℝ"
+      ],
+      "name": "NaturalDensityOne.ouroboros_shortcut_natural_density_one",
+      "statement": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => ↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), ↑(NaturalDensityOne.ouroShortcut^[k] n) ≤ f n}.card / ↑N) Filter.atTop (nhds 1)",
+      "statement_sha256": "99cd9fdd38428a5509746e23362e5e07d0dbdfdd0ec169622f3f2957da41f654",
+      "statement_typed": "∀ (f : ℕ → ℝ), Filter.Tendsto f Filter.atTop Filter.atTop → Filter.Tendsto (fun (N : ℕ) => (↑{n ∈ Finset.Icc 1 N | ∃ (k : ℕ), (↑(NaturalDensityOne.ouroShortcut^[k] n) : ℝ) ≤ f n}.card : ℝ) / (↑N : ℝ)) Filter.atTop (nhds 1)"
+    }
+  ]
+}

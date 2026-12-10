@@ -1,0 +1,241 @@
+/-
+Copyright (c) 2026 Tyler B. Hughes. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Tyler B. Hughes
+-/
+module
+
+public import ClassicalNaturalDensity
+
+/-!
+# ClassicalNaturalDensity Axiom Audit (`Verify.lean`)
+
+Prints `#print axioms` for all 204 public theorems and lemmas in
+`ClassicalNaturalDensity`. Every entry must depend only on standard Lean axioms
+`[propext, Classical.choice, Quot.sound]` (or a subset thereof; zero `sorryAx`,
+zero `Lean.ofReduceBool`, zero custom axioms).
+-/
+
+-- ClassicalAntiConc
+#print axioms ClassicalNaturalDensity.clBlockTotalOnes_eq_bitWordOnes
+#print axioms ClassicalNaturalDensity.card_bitWordOnes_eq
+#print axioms ClassicalNaturalDensity.cl_block_prod_anti_conc
+#print axioms ClassicalNaturalDensity.cl_block_prod_anti_conc_simple
+-- ClassicalBlockApprox
+#print axioms ClassicalNaturalDensity.card_filter_twoPow_mul_modEq_le
+#print axioms ClassicalNaturalDensity.sum_word_slope_eq_two_pow
+#print axioms ClassicalNaturalDensity.cl_scale_pow_bounds
+#print axioms ClassicalNaturalDensity.cl_exact_firstPassage_approx_ideal
+-- ClassicalBlockBridge
+#print axioms ClassicalNaturalDensity.clInvVal_take_clParityWord
+#print axioms ClassicalNaturalDensity.clExactHit_y_mem
+#print axioms ClassicalNaturalDensity.cl_exact_sum_eq_word_sum
+#print axioms ClassicalNaturalDensity.stay_above_implies_word_slope_ge
+#print axioms ClassicalNaturalDensity.cl_late_passage_tail
+-- ClassicalCemetery
+#print axioms ClassicalNaturalDensity.harmSum_modEq_le
+#print axioms ClassicalNaturalDensity.harmZ_ge_half_of_two_mul_le
+#print axioms ClassicalNaturalDensity.cemetery_implies_word_slope_ge
+#print axioms ClassicalNaturalDensity.cl_cemetery_tail_interval
+#print axioms ClassicalNaturalDensity.cl_cemetery_hypothesis
+#print axioms ClassicalNaturalDensity.clIdealVal_pos
+#print axioms ClassicalNaturalDensity.clInvVal_le_clIdealVal
+#print axioms ClassicalNaturalDensity.clIdealVal_sub_clInvVal_le
+-- ClassicalCoarseComparison
+#print axioms ClassicalNaturalDensity.clMu_ge_one_eighth
+#print axioms ClassicalNaturalDensity.clMu_le_one_sixth
+#print axioms ClassicalNaturalDensity.log_two_le_seven_tenths
+#print axioms ClassicalNaturalDensity.log_three_le_six_fifths
+#print axioms ClassicalNaturalDensity.log_three_pos
+#print axioms ClassicalNaturalDensity.log_two_pos
+#print axioms ClassicalNaturalDensity.cl_ones_expect_eq
+#print axioms ClassicalNaturalDensity.cl_ones_variance_eq
+#print axioms ClassicalNaturalDensity.clLogGain_sub_drift
+#print axioms ClassicalNaturalDensity.cl_logGain_chebyshev
+#print axioms ClassicalNaturalDensity.cl_narrow_band_sum_le_42
+-- ClassicalComparison
+#print axioms ClassicalNaturalDensity.rpow_neg_250_le_log_rpow_neg_third
+#print axioms ClassicalNaturalDensity.sum_block_weights_le_three
+#print axioms ClassicalNaturalDensity.block_u_mem
+#print axioms ClassicalNaturalDensity.block_zero_le
+#print axioms ClassicalNaturalDensity.modFin_shift_equiv
+#print axioms ClassicalNaturalDensity.wideWin_params
+#print axioms ClassicalNaturalDensity.cl_wide_tv_of_tagged_decay
+#print axioms ClassicalNaturalDensity.cl_narrow_dom_of_tagged_decay
+#print axioms ClassicalNaturalDensity.classical_collatz_natural_density_one_of_tagged_decay
+-- ClassicalExactPassage
+#print axioms ClassicalNaturalDensity.clInvVal_append
+#print axioms ClassicalNaturalDensity.clIdealVal_eq_mul_pow
+#print axioms ClassicalNaturalDensity.clInvVal_clParityWord
+#print axioms ClassicalNaturalDensity.clWordAff_mul_clInvVal
+#print axioms ClassicalNaturalDensity.exists_nat_of_clInvVal
+#print axioms ClassicalNaturalDensity.cl_Q_mul_clIdealStepMeas_eq
+-- ClassicalExpectation
+#print axioms ClassicalNaturalDensity.clBlockA_eq_pow_three
+#print axioms ClassicalNaturalDensity.clBlockB_values
+#print axioms ClassicalNaturalDensity.clBlockA_odd
+#print axioms ClassicalNaturalDensity.clBlockA_pos
+#print axioms ClassicalNaturalDensity.clBlockA_le_nine
+#print axioms ClassicalNaturalDensity.clBlockProd_eq_pow_three
+#print axioms ClassicalNaturalDensity.clBlockProd_odd
+#print axioms ClassicalNaturalDensity.clBlockProd_pos
+#print axioms ClassicalNaturalDensity.clBlockProd_le_nine_pow
+#print axioms ClassicalNaturalDensity.clWordAff_append
+#print axioms ClassicalNaturalDensity.clWordAff_A_eq_pow_three
+#print axioms ClassicalNaturalDensity.clBlockExpect_const
+#print axioms ClassicalNaturalDensity.clBlockExpect_nonneg
+#print axioms ClassicalNaturalDensity.clBlockExpect_mono
+#print axioms ClassicalNaturalDensity.clBlockExpect_add
+#print axioms ClassicalNaturalDensity.clBlockExpect_mul_const
+#print axioms ClassicalNaturalDensity.clBlockProb_nonneg
+#print axioms ClassicalNaturalDensity.clBlockProb_le_one
+#print axioms ClassicalNaturalDensity.clBlockProb_mono
+#print axioms ClassicalNaturalDensity.clBlockProb_or_le
+#print axioms ClassicalNaturalDensity.clBlockProb_markov
+#print axioms ClassicalNaturalDensity.sum_clBlock
+#print axioms ClassicalNaturalDensity.cl_single_block_moment_le
+#print axioms ClassicalNaturalDensity.clBlockExpect_prod
+#print axioms ClassicalNaturalDensity.cl_block_fractional_moment_le
+#print axioms ClassicalNaturalDensity.cl_lambda_le_two_rpow
+#print axioms ClassicalNaturalDensity.cl_window_prod_exceed_le
+-- ClassicalFourier
+#print axioms ClassicalNaturalDensity.clPhiMod_nonneg
+#print axioms ClassicalNaturalDensity.clPhiMod_le_one
+#print axioms ClassicalNaturalDensity.clPhiMod_congr
+#print axioms ClassicalNaturalDensity.clPhiMod_block_contraction
+#print axioms ClassicalNaturalDensity.cl_window_martingale_clPhiMod_le_one
+#print axioms ClassicalNaturalDensity.cl_single_window_clPhiMod_contraction
+#print axioms ClassicalNaturalDensity.clTaggedFourierSum_eq_clTwistedSum
+#print axioms ClassicalNaturalDensity.norm_clTwistedSum_le_one
+#print axioms ClassicalNaturalDensity.clTwistedSum_congr_xi
+#print axioms ClassicalNaturalDensity.norm_clTwistedSum_short_le
+#print axioms ClassicalNaturalDensity.norm_clTwistedSum_step_block
+#print axioms ClassicalNaturalDensity.norm_clTwistedSum_window
+#print axioms ClassicalNaturalDensity.clTwistedSum_conductor_reduce
+#print axioms ClassicalNaturalDensity.exp_mul_poly_bounded
+#print axioms ClassicalNaturalDensity.cl_all_orders_tagged_fourier_decay
+#print axioms ClassicalNaturalDensity.classical_collatz_natural_density_one
+#print axioms ClassicalNaturalDensity.tcl_eq_colRaw_iterate
+#print axioms ClassicalNaturalDensity.tcl_iterate_mem_colRaw_orbit
+#print axioms ClassicalNaturalDensity.colMinRaw_le_colMin
+#print axioms ClassicalNaturalDensity.classical_collatz_raw_natural_density_one
+#print axioms ClassicalNaturalDensity.classical_collatz_natural_density_tendsto_zero
+#print axioms ClassicalNaturalDensity.classical_collatz_raw_natural_density_tendsto_zero
+-- ClassicalFourierDef
+#print axioms ClassicalNaturalDensity.clHaarCharAvg_eq
+-- ClassicalFrozenR
+#print axioms ClassicalNaturalDensity.clFrozenRMeas_nonneg
+#print axioms ClassicalNaturalDensity.clFrozenRModK_nonneg
+#print axioms ClassicalNaturalDensity.modFin_eq_of_modEq
+#print axioms ClassicalNaturalDensity.sum_clFrozenRMeas_le_one
+#print axioms ClassicalNaturalDensity.clFrozenRMeas_eq_sum
+#print axioms ClassicalNaturalDensity.projMod_clWordResMeas_frozenR_factor
+#print axioms ClassicalNaturalDensity.cl_wide_band_sum_approx
+-- ClassicalIdealBounds
+#print axioms ClassicalNaturalDensity.harmZ_Ioc_sub_log_le
+#print axioms ClassicalNaturalDensity.lam_pow_le_poly4
+#print axioms ClassicalNaturalDensity.ones_lower_tail_poly4
+#print axioms ClassicalNaturalDensity.clIdealStepMeas_eq_zero_of_le_R
+#print axioms ClassicalNaturalDensity.cl_ideal_total_unifLift_l1
+-- ClassicalIdealComparison
+#print axioms ClassicalNaturalDensity.l1_unifLift_sub_frozenRModK_eq
+#print axioms ClassicalNaturalDensity.l1_pos_unifLift_sub_frozenRModK_eq
+#print axioms ClassicalNaturalDensity.projMod_step_frozenR_trunc_l1
+#print axioms ClassicalNaturalDensity.cl_ideal_wide_vs_frozen_l1
+#print axioms ClassicalNaturalDensity.cl_ideal_narrow_vs_frozen_pos
+-- ClassicalIteratedCut
+#print axioms ClassicalNaturalDensity.unifLift_eq_projMod
+#print axioms ClassicalNaturalDensity.unifLift_sub
+#print axioms ClassicalNaturalDensity.card_filter_modEq
+#print axioms ClassicalNaturalDensity.unifLift_l1_le
+#print axioms ClassicalNaturalDensity.unifLift_comp
+#print axioms ClassicalNaturalDensity.unifLift_l1_eq_projMod
+#print axioms ClassicalNaturalDensity.clWordResMeas_nonneg
+#print axioms ClassicalNaturalDensity.clWordResMeas_l1_sub_le
+#print axioms ClassicalNaturalDensity.projMod_clWordResMeas
+#print axioms ClassicalNaturalDensity.unifLift_clWordResMeas_eq_self
+#print axioms ClassicalNaturalDensity.clWordResMeas_eq_clCutMeasure
+#print axioms ClassicalNaturalDensity.cl_ones_upper_tail_poly_le
+#print axioms ClassicalNaturalDensity.cl_ideal_step_single_cut
+#print axioms ClassicalNaturalDensity.cl_ideal_step_iterated_cut
+#print axioms ClassicalNaturalDensity.cl_prop21_iterated_cut
+-- ClassicalLadder
+#print axioms ClassicalNaturalDensity.colMin_set_nonempty
+#print axioms ClassicalNaturalDensity.colMin_le_iterate
+#print axioms ClassicalNaturalDensity.colMin_le_self
+#print axioms ClassicalNaturalDensity.colMin_mem
+#print axioms ClassicalNaturalDensity.colMin_le_iff_reaches
+#print axioms ClassicalNaturalDensity.harmZ_nonneg
+#print axioms ClassicalNaturalDensity.harmProb_nonneg
+#print axioms ClassicalNaturalDensity.harmProb_mono
+#print axioms ClassicalNaturalDensity.harmProb_not_reaches_eq
+#print axioms ClassicalNaturalDensity.harmProb_not_reaches_sub_le
+#print axioms ClassicalNaturalDensity.wideWin2_eq_wideWin1_pow
+#print axioms ClassicalNaturalDensity.geom_sum_le_inv_sub
+#print axioms ClassicalNaturalDensity.cl_natural_density_of_wide_narrow_comparison
+#print axioms ClassicalNaturalDensity.cl_narrow_occupation_sum_lt_42
+-- ClassicalPhaseDynamics
+#print axioms ClassicalNaturalDensity.cl_small_run_zero_carry
+#print axioms ClassicalNaturalDensity.cl_small_run_four_pow_dvd
+#print axioms ClassicalNaturalDensity.cl_small_step_of_four_dvd
+#print axioms ClassicalNaturalDensity.cl_forced_dyadic_exit
+#print axioms ClassicalNaturalDensity.cl_gap_carry_bound
+#print axioms ClassicalNaturalDensity.cl_gap_carry_nonzero
+#print axioms ClassicalNaturalDensity.cl_gap_elimination_exact_ratio
+#print axioms ClassicalNaturalDensity.cl_pow3_feasible_exponent_mem
+#print axioms ClassicalNaturalDensity.cl_pow3_feasible_card_le
+#print axioms ClassicalNaturalDensity.clPhi_nonneg
+#print axioms ClassicalNaturalDensity.clPhi_le_one
+#print axioms ClassicalNaturalDensity.clKappa_pos
+#print axioms ClassicalNaturalDensity.clKappa_lt_one
+#print axioms ClassicalNaturalDensity.cl_block_offset_pair_contraction
+-- ClassicalSingleCut
+#print axioms ClassicalNaturalDensity.modFin_val_modEq
+#print axioms ClassicalNaturalDensity.clTagOffsetProb_nonneg
+#print axioms ClassicalNaturalDensity.clTagMass_nonneg
+#print axioms ClassicalNaturalDensity.sum_clTagMass_le_one
+#print axioms ClassicalNaturalDensity.clTagOffsetProb_le
+#print axioms ClassicalNaturalDensity.dft_clCutMeasure
+#print axioms ClassicalNaturalDensity.clOldTagCharSum_norm_le
+#print axioms ClassicalNaturalDensity.cl_single_cut_l1_bound
+-- ClassicalTransport
+#print axioms ClassicalNaturalDensity.eChar_neg
+#print axioms ClassicalNaturalDensity.dft_char_orthog
+#print axioms ClassicalNaturalDensity.dft_parseval
+#print axioms ClassicalNaturalDensity.l1_le_sqrt_dft_l2
+#print axioms ClassicalNaturalDensity.dft_unifLift
+#print axioms ClassicalNaturalDensity.l1_sub_unifLift_le
+#print axioms ClassicalNaturalDensity.cl_word_fractional_moment_le
+#print axioms ClassicalNaturalDensity.cl_offset_half_moment_le
+#print axioms ClassicalNaturalDensity.cl_ones_lower_tail_le
+#print axioms ClassicalNaturalDensity.cl_ones_upper_tail_le
+#print axioms ClassicalNaturalDensity.cl_barrier_tail_le
+-- ClassicalWindow
+#print axioms ClassicalNaturalDensity.four_mul_inv4Mod_modEq
+#print axioms ClassicalNaturalDensity.clBlockAFn_odd
+#print axioms ClassicalNaturalDensity.clBlockAFn_pos
+#print axioms ClassicalNaturalDensity.clBlockAFn_le_nine
+#print axioms ClassicalNaturalDensity.clPhaseSeq_congr
+#print axioms ClassicalNaturalDensity.clPhaseSeq_centered
+#print axioms ClassicalNaturalDensity.clPhaseSeq_step
+#print axioms ClassicalNaturalDensity.clPhaseSeq_modEq_prod
+#print axioms ClassicalNaturalDensity.clPhaseSeq_ne_zero_of_prod_lt
+#print axioms ClassicalNaturalDensity.cl_small_run_four_pow_lt
+#print axioms ClassicalNaturalDensity.cl_carry_free_of_four_pow_dvd
+#print axioms ClassicalNaturalDensity.cl_early_exit_prod_gt
+#print axioms ClassicalNaturalDensity.clBlockExpect_split
+#print axioms ClassicalNaturalDensity.clBlockExpect_cast
+#print axioms ClassicalNaturalDensity.cl_subseg_prod_gt_four_pow_le
+#print axioms ClassicalNaturalDensity.cl_early_exit_union_bound
+#print axioms ClassicalNaturalDensity.clVal4_four_pow_dvd
+#print axioms ClassicalNaturalDensity.clVal4_not_four_dvd_quot
+#print axioms ClassicalNaturalDensity.clFirstSmallRunEnd_some_lt
+#print axioms ClassicalNaturalDensity.clFirstSmallRunEnd_mono
+#print axioms ClassicalNaturalDensity.clFirstSmallRunEnd_congr
+#print axioms ClassicalNaturalDensity.clIsTresPrefix_unique_time
+#print axioms ClassicalNaturalDensity.clIsTresPrefix_sum_prob_le_one
+#print axioms ClassicalNaturalDensity.cl_dyadic_exit_bound
+#print axioms ClassicalNaturalDensity.cl_many_large_prephases_union_bound
+#print axioms ClassicalNaturalDensity.cl_many_large_prephases
+#print axioms ClassicalNaturalDensity.cl_window_martingale_le_one
+#print axioms ClassicalNaturalDensity.cl_single_window_contraction
