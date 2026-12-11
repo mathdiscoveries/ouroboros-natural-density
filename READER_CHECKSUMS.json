@@ -11,14 +11,6 @@
       "summary": "standalone reader metadata export"
     },
     {
-      "path": "CITATION.cff",
-      "source_sha256": "1619d9f21205769a0439581615c58927940fc2fb487ba35071ec864c0ccca3cc",
-      "source_lines": 13,
-      "reader_sha256": "99caf5523320ca34b3c9355beb1cf857a5b501dc6e94ba117ca4ede61f81c8b4",
-      "reader_lines": 10,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "OuroborosNaturalDensity/fidelity-packet.json",
       "source_sha256": "91341e0043cb1643594c7b6d5374dd625a87adc87898a9157bc417e410d21cc1",
       "source_lines": 167,
