@@ -160,10 +160,10 @@ sources:
       - "S. Tamura"
     id: "https://arxiv.org/abs/2611.39424"
     type: paper
-    location: "arXiv:2611.39424v1 (2026-11-29). https://arxiv.org/abs/2611.39424"
+    location: "arXiv:2611.39424v1 (2026-11-29; earlier ResearchGate preprint deposit doi:10.13140/RG.2.2.34861.04325/1). https://arxiv.org/abs/2611.39424"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior arXiv preprint (v1, 2026-11-29) whose Corollary 12.27 claims natural density one of almost-bounded Collatz orbits for every f -> infinity via coalescence and Tao's theorem; its single-multiplier class does not include the decimal last-digit map. Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior arXiv preprint (v1, 2026-11-29; earlier ResearchGate deposit doi:10.13140/RG.2.2.34861.04325/1) whose Corollary 12.27 claims natural density one of almost-bounded Collatz orbits for every f -> infinity via coalescence and Tao's theorem; its single-multiplier class does not include the decimal last-digit map. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "An Elementary, Machine-Verified Proof of Quasi-Polynomial Natural-Density Decay for Almost-Bounded Collatz Orbits"
     authors:
       - "B. Chuhadar"
@@ -237,6 +237,33 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Background Lean 4 formalization (PALOMAR-2026-08-26-000005) proving natural density one for the polylogarithmic threshold (log n)^(A_FP) U(n) and explicitly disclaiming arbitrary diverging thresholds."
+  - title: "On the Collatz general problem qn+1"
+    authors:
+      - "R. Santos"
+    id: "https://arxiv.org/abs/2005.00346"
+    type: paper
+    location: "arXiv:2005.00346v3 (2020). https://arxiv.org/abs/2005.00346"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contextual literature-search record (2020) on generalized qn+1 maps whose abstract asserts a probabilistic-model argument for Collatz convergence. Abstract read only; full text not read, claim not verified, and not cited as an established result."
+  - title: "An Extension of the Collatz Conjecture modulo 2^p+2^q"
+    authors:
+      - "A. Bouhamidi"
+    id: "https://arxiv.org/abs/2601.06208"
+    type: paper
+    location: "arXiv:2601.06208v1 (2026). https://arxiv.org/abs/2601.06208"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contextual literature-search record (2026) proposing a different base-10 last-digit rule with no density statement. Abstract read only; full text not read and distinct from the decimal map in this package."
+  - title: "All orbits of the collatz map attain the trivial cycle 4 2 1"
+    authors:
+      - "D. Motimba"
+    id: "https://doi.org/10.33774/coe-2025-z482f"
+    type: paper
+    location: "Cambridge Open Engage posted-content preprint (2025-12-18). https://doi.org/10.33774/coe-2025-z482f"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Contextual literature-search record (posted-content, 2025-12-18) whose title claims the Collatz conjecture. Crossref metadata read only; full text not read, claim not verified, and not cited as an established result."
 
 related_formalizations:
   - id: "https://github.com/mathdiscoveries/the-ouroboros-conjecture"
@@ -291,7 +318,7 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Verified via full-kernel Lean v4.35.0 cloud build (OuroborosNaturalDensity/receipt.json, status PASS, 654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, axioms_stdout_sha256 c3c49747c36b7395a3181f226a356744a8c1143192ad1152013831f5c91b207a; underlying definitions enter transitively). Solution.lean and the audited proof libraries use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally contains 4 sorry placeholders per the Palomar Comparator interface. The local receipt checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly, whereas comparator.json selects only the 4 theorem targets (0 definition targets) for the pending Palomar Comparator submission. Separately verified via ClassicalNaturalDensity/Verify.lean (204 matching direct queries, ClassicalNaturalDensity/axioms.out SHA-256 f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945), OuroborosNaturalDensity/Sanity.lean (34 theorems), and Lean v4.35.0 default-kernel .olean replay via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without source-revision or build-artifact digest binding inside the log itself). Independent Palomar Comparator replay is pending submission. An automated statement-fidelity assessment mapped the 4 formal Lean theorem statements against their informal mathematical statements, non-vacuity witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Verified via full-kernel Lean v4.35.0 cloud build (OuroborosNaturalDensity/receipt.json, status PASS, 654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, axioms_stdout_sha256 c3c49747c36b7395a3181f226a356744a8c1143192ad1152013831f5c91b207a; underlying definitions enter transitively). Solution.lean and the audited proof libraries use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally contains 4 sorry placeholders per the Palomar Comparator interface. The local receipt checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly, whereas comparator.json selects only the 4 theorem targets (0 definition targets) for the pending Palomar Comparator submission. Separately verified via ClassicalNaturalDensity/Verify.lean (204 matching direct queries, ClassicalNaturalDensity/axioms.out SHA-256 f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945), OuroborosNaturalDensity/Sanity.lean (34 theorems), and Lean v4.35.0 default-kernel .olean replay via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without source-revision or build-artifact digest binding inside the log itself). Independent Palomar Comparator replay is pending submission. An automated statement-fidelity assessment mapped the 4 formal Lean theorem statements against their informal mathematical statements, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "NaturalDensityOne"
