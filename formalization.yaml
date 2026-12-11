@@ -18,12 +18,12 @@ sources:
   - title: "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://mathdiscoveries.org/results/ouroboros-natural-density"
+    id: "https://doi.org/10.5281/zenodo.25102049"
     type: paper
-    location: "https://mathdiscoveries.org/results/ouroboros-natural-density"
+    location: "https://doi.org/10.5281/zenodo.25102049"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ouroboros-natural-density."
   - title: "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps"
     authors:
       - "Tyler B. Hughes"
