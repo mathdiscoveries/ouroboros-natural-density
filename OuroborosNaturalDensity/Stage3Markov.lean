@@ -46,7 +46,10 @@ noncomputable def revTransProb (u s : Fin 5) : ℝ :=
 noncomputable def revPathWt (n : ℕ) (s u : Fin 5) : ℝ :=
   ((1 : ℝ) / 2 ^ n) * ((piNum s : ℝ) / (piNum u : ℝ))
 
-/-- Terminal reward `h(s) = 1 / (5 * π_s) = 3 / piNum s` reproducing forward weight `2^{-n} / 5`. -/
+/-- Terminal reward `h(s) = 1 / (5 * π_s) = 3 / piNum s`: for a reversed path conditioned on
+    endpoint `u` with weight `revPathWt n s u = 2^{-n} * (π_s / π_u)`, multiplying by `h(s)` gives
+    `2^{-n} / (5 * π_u)`, and multiplying by the endpoint stationary mass `π_u` (as in
+    `Stage4Coarse.lean`) recovers the forward path weight `2^{-n} / 5`. -/
 noncomputable def revTermReward (s : Fin 5) : ℝ :=
   (3 : ℝ) / (piNum s : ℝ)
 

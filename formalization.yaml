@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)"
-  description: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves that almost all positive integers (in natural density) have almost-bounded orbits under the decimal last-digit Ouroboros map (T10 and F10: for every f -> infinity, natural density one of n reach an iterate <= f(n)), strengthening our earlier density-one descent below the starting value (The Ouroboros Conjecture, doi:10.5281/zenodo.24673248, whose five-state fractional-moment certificate is reused in Stage1Moment.lean) to every divergent threshold (whereas Parzy, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 search log). The decimal proof adapts the four-stage analytic framework used for Collatz (reversed Markov moments, tagged Fourier decay, geometric modulus-cut elimination for k >= 600, and strong-Markov harmonic-window ladder) to 5-state base-10 transitions. A companion Collatz (3x + 1) formalization is included with no priority claim: thirteen 2026 works already claim the Collatz statement (proofs not verified here). Universal convergence remains open. 654 direct axiom queries pass with zero sorry in proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/ouroboros-natural-density"
+  description: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves that almost all positive integers (in natural density) have almost-bounded orbits under the decimal last-digit Ouroboros map (T10 and F10: for every f -> infinity, natural density one of n reach an iterate <= f(n)), strengthening our earlier density-one descent below the starting value (The Ouroboros Conjecture, doi:10.5281/zenodo.24673248, whose five-state fractional-moment certificate is reused in Stage1Moment.lean) to every divergent threshold (whereas Parzy, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 search log). The decimal proof adapts the four-stage analytic framework used for Collatz (reversed Markov moments, tagged Fourier decay, geometric modulus-cut elimination for k >= 600, and strong-Markov harmonic-window ladder) to 5-state base-10 transitions. A companion Collatz (3x + 1) formalization is included with no priority claim: fourteen 2026 works already claim or imply the Collatz statement (proofs not verified here). Universal convergence remains open. 654 direct axiom queries pass with zero sorry in proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/ouroboros-natural-density"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -145,6 +145,15 @@ sources:
     relationship: independently-proves
     author_endorsement: not-contacted
     note: "Prior Zenodo preprint (Part XI, 2026-11-22) claiming full natural density for almost-bounded orbits under gcd(a_u, d) = 1 (Cor. 5.1 covers compressed Collatz; the gcd hypothesis excludes the decimal last-digit map where a_u = 5). Proof not verified here; no priority is claimed for the Collatz half."
+  - title: "Polynomial Natural-Density Extinction of Exceptional Orbits in Generalized [ax+b] RCWA Systems via Weighted Kronecker-Lasota-Yorke Operators"
+    authors:
+      - "B. Parzy"
+    id: "https://doi.org/10.5281/zenodo.24628514"
+    type: paper
+    location: "Zenodo preprint Part XIV (2026-11-28). https://doi.org/10.5281/zenodo.24628514"
+    relationship: independently-proves
+    author_endorsement: not-contacted
+    note: "Prior Zenodo preprint (Part XIV, 2026-11-28) whose Theorems 1.2-1.3 claim a stronger power-saving natural-density bound for orbits staying above a sufficiently large fixed threshold in coprime-multiplier generalized [ax+b] RCWA systems (implying both selected classical Collatz limits since every divergent f -> infinity eventually exceeds any fixed bound and raw orbits contain shortcut iterates; the coprime-multiplier hypothesis excludes the decimal last-digit map where gcd(5, 10) != 1). Proof not verified here; no priority is claimed for the Collatz half."
   - title: "collatz-conjecture-lean"
     authors:
       - "moreisee"
@@ -160,28 +169,28 @@ sources:
       - "S. Tamura"
     id: "https://arxiv.org/abs/2611.39424"
     type: paper
-    location: "arXiv:2611.39424v1 (2026-11-29; earlier ResearchGate preprint deposit doi:10.13140/RG.2.2.34861.04325/1). https://arxiv.org/abs/2611.39424"
+    location: "arXiv:2611.39424v1 (2026-11-29). https://arxiv.org/abs/2611.39424"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior arXiv preprint (v1, 2026-11-29; earlier ResearchGate deposit doi:10.13140/RG.2.2.34861.04325/1) whose Corollary 12.27 claims natural density one of almost-bounded Collatz orbits for every f -> infinity via coalescence and Tao's theorem; its single-multiplier class does not include the decimal last-digit map. Proof not verified here; no priority is claimed for the Collatz half."
-  - title: "An Elementary, Machine-Verified Proof of Quasi-Polynomial Natural-Density Decay for Almost-Bounded Collatz Orbits"
+    note: "Prior arXiv preprint (v1, 2026-11-29; supersedes an earlier ResearchGate preprint deposit doi:10.13140/RG.2.2.34861.04325/1 titled 'Almost all Collatz orbits attain almost bounded values in natural density') whose Corollary 12.27 claims natural density one of almost-bounded Collatz orbits for every f -> infinity via coalescence and Tao's theorem; its single-multiplier class does not include the decimal last-digit map. Proof not verified here; no priority is claimed for the Collatz half."
+  - title: "Uniform Short-Interval Contraction, Sharp Ballot Sparsity, and Quasi-Polynomial Natural-Density Decay for Collatz Orbits in Lean 4"
     authors:
       - "B. Chuhadar"
     id: "https://doi.org/10.5281/zenodo.24915806"
-    type: paper
-    location: "Zenodo preprint (v1 2026-12-04 doi:10.5281/zenodo.24836748; v2 2026-12-07 doi:10.5281/zenodo.24915806). https://doi.org/10.5281/zenodo.24915806"
+    type: other
+    location: "Zenodo software release (v2.0.0, 2026-12-07). https://doi.org/10.5281/zenodo.24915806"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (v1 2026-12-04, v2 2026-12-07) posting a zero-Mathlib Lean 4.36.0 formalization claiming unconditional natural density one for almost-bounded Collatz orbits avoiding Baker's theorem. Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo software release (v2.0.0, 2026-12-07; supersedes v1.0.0, 2026-12-04, doi:10.5281/zenodo.24836748, titled 'An Elementary, Machine-Verified Proof of Quasi-Polynomial Natural-Density Decay for Almost-Bounded Collatz Orbits'; no separate manuscript DOI is attached to either Zenodo software record) bundling a zero-Mathlib Lean 4.36.0 formalization claiming unconditional natural density one for almost-bounded Collatz orbits avoiding Baker's theorem. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "Unconditional Critical-Lp and Critical-L2 Sub-Polynomial Natural-Density-One Upgrades of Tao (2022) Remark 1.16 via Twisted 3-Adic Fourier Decay: A Self-Contained Lean 4 Formalisation"
     authors:
       - "I. Pang"
     id: "https://doi.org/10.5281/zenodo.25018129"
-    type: paper
-    location: "Zenodo preprint (v1.0.0 2026-12-07 doi:10.5281/zenodo.24926984; v1.1.0 2026-12-09 doi:10.5281/zenodo.25018129). https://doi.org/10.5281/zenodo.25018129"
+    type: other
+    location: "Zenodo software release (v1.1.0, 2026-12-10). https://doi.org/10.5281/zenodo.25018129"
     relationship: other
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (v1.0.0 2026-12-07, v1.1.0 2026-12-09) posting Lean 4 formalization CollatzSynthesis.unconditional_collatz_natural_density_one. Statement read from Zenodo record; proof route not checked or verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo software release (v1.1.0, 2026-12-10; supersedes v1.0.0, 2026-12-07, doi:10.5281/zenodo.24926984, titled 'Unconditional Natural-Density-One Upgrade of Tao (2022) Remark 1.16 via Twisted 3-Adic Fourier Decay and Orlicz-Tauberian Shell Uniform Integrability: A Self-Contained Lean 4 Formalisation'; no separate manuscript DOI is attached to either Zenodo software record) bundling Lean 4 formalization CollatzSynthesis.unconditional_collatz_natural_density_one. Statement read from Zenodo record; proof route not checked or verified here; no priority is claimed for the Collatz half."
   - title: "A power saving in natural density for generalized Collatz maps"
     authors:
       - "H. Nashida"
@@ -280,10 +289,10 @@ related_formalizations:
     note: "moreisee (commit 2026-11-26) posts Lean 4 theorem tao_remark_1_16_natural_density for Collatz orbits. Statement read; not compiled or cross-checked here."
   - id: "https://doi.org/10.5281/zenodo.24915806"
     relationship: independent
-    note: "B. Chuhadar (v1 2026-12-04, v2 2026-12-07) posts a zero-Mathlib Lean 4.36.0 formalization of natural-density-one almost-bounded Collatz orbits. Not compiled or cross-checked here."
+    note: "B. Chuhadar (Zenodo software releases: v1.0.0 2026-12-04 doi:10.5281/zenodo.24836748, v2.0.0 2026-12-07) posts a zero-Mathlib Lean 4.36.0 formalization of natural-density-one almost-bounded Collatz orbits. Not compiled or cross-checked here."
   - id: "https://doi.org/10.5281/zenodo.25018129"
     relationship: independent
-    note: "I. Pang (v1.0.0 2026-12-07, v1.1.0 2026-12-09) posts Lean 4 formalization CollatzSynthesis.unconditional_collatz_natural_density_one. Statement read from Zenodo record; not compiled or cross-checked here."
+    note: "I. Pang (Zenodo software releases: v1.0.0 2026-12-07 doi:10.5281/zenodo.24926984, v1.1.0 2026-12-10) posts Lean 4 formalization CollatzSynthesis.unconditional_collatz_natural_density_one. Statement read from Zenodo record; not compiled or cross-checked here."
   - id: "https://doi.org/10.5281/zenodo.22986678"
     relationship: independent
     note: "H. Nashida (r5, 2026-09-27) posts a Lean 4 formalization for single-multiplier generalized Collatz maps taking MatveevHyp as an explicit hypothesis; excludes the decimal map. Not compiled or cross-checked here."
@@ -292,7 +301,7 @@ related_formalizations:
     note: "I. A. Shaik (v4.0.2, 2026-10-04; PALOMAR-2026-08-26-000005) posts a Lean 4 formalization of polylogarithmic-threshold natural density for classical Collatz."
 
 status:
-  scope: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves natural density 1 of almost-bounded orbits for the decimal last-digit Ouroboros map (T10 and F10; strengthening descent below n in The Ouroboros Conjecture doi:10.5281/zenodo.24673248, while Parzy Part XI, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 prior-work search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled in this standalone Lean export), together with a companion Lean 4 formalization of the corresponding classical Collatz (3x + 1, shortcut and raw) natural-density-one statement (no priority claimed for Collatz). comparator.json selects 4 theorem targets and 0 definition targets against Challenge.lean (which intentionally holds 4 sorry specification placeholders); the local receipt OuroborosNaturalDensity/receipt.json checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly. Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, with underlying definitions such as T10, F10, and Tcl covered transitively; 204 matching direct queries in ClassicalNaturalDensity/Verify.lean; and 34 Sanity theorems in OuroborosNaturalDensity/Sanity.lean) use zero sorry, zero native_decide, and standard axioms only. Compiled .olean artifacts were replayed through Lean's default kernel (v4.35.0) via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without digest binding inside the log itself). Universal convergence remains open."
+  scope: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves natural density 1 of almost-bounded orbits for the decimal last-digit Ouroboros map (T10 and F10; strengthening descent below n in The Ouroboros Conjecture doi:10.5281/zenodo.24673248, while Parzy Parts XI and XIV, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 prior-work search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled in this standalone Lean export), together with a companion Lean 4 formalization of the corresponding classical Collatz (3x + 1, shortcut and raw) natural-density-one statement (no priority claimed for Collatz). comparator.json selects 4 theorem targets and 0 definition targets against Challenge.lean (which intentionally holds 4 sorry specification placeholders); the local receipt OuroborosNaturalDensity/receipt.json checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly. Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, with underlying definitions such as T10, F10, and Tcl covered transitively; 204 matching direct queries in ClassicalNaturalDensity/Verify.lean; and 34 Sanity theorems in OuroborosNaturalDensity/Sanity.lean) use zero sorry, zero native_decide, and standard axioms only. Compiled .olean artifacts were replayed through Lean's default kernel (v4.35.0) via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without digest binding inside the log itself). Universal convergence remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

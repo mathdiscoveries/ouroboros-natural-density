@@ -3,12 +3,24 @@
   "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its source digest and exact shipped bytes; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "fdc08f1a8984b2ce2a0ba786b66cfaebb2a4ae8040ffcd3dcdf3fea4b6f41340",
-      "source_lines": 93,
-      "reader_sha256": "1f65a5b7cf8f8e97d2e8cd255ff8064eb43fb73329153e37ad583c40d270d9fc",
-      "reader_lines": 133,
-      "summary": "standalone reader metadata export"
+      "path": "OuroborosNaturalDensity/Sanity.lean",
+      "source_sha256": "4dff06e246e7728f35f92936c0b98281fc4e08b81d9d9fcbd1be71d2b9eda035",
+      "source_lines": 135,
+      "reader_sha256": "4dff06e246e7728f35f92936c0b98281fc4e08b81d9d9fcbd1be71d2b9eda035",
+      "reader_lines": 135,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "a3ce9fae2f5ea26e967fb19eb92e424ea62d1d773d087e72a0178002db411330",
+      "dossier_code_sha256": "a7519044461d7e2c5ebcee31c66ab9a40b4ebfb664fef510cc14f5eeaa97e1f4"
+    },
+    {
+      "path": "OuroborosNaturalDensity/Stage3Markov.lean",
+      "source_sha256": "b21556aa393d86c0ae25c4494e55592797a55552f858fc6b8b2cd77047b20e67",
+      "source_lines": 2435,
+      "reader_sha256": "b21556aa393d86c0ae25c4494e55592797a55552f858fc6b8b2cd77047b20e67",
+      "reader_lines": 2435,
+      "summary": "Comments edited after the companion dossier was built; Lean code unchanged.",
+      "dossier_sha256": "eb09d08901f034c8386ec70659fd91ce25354b83d5ae0024dfab2e0267498cd1",
+      "dossier_code_sha256": "2f9ace21086944d155f515291bd93c17de3d2f35e9145cb642a2536f4292251d"
     },
     {
       "path": "OuroborosNaturalDensity/fidelity-packet.json",
@@ -22,32 +34,32 @@
       "path": "OuroborosNaturalDensity/fidelity.json",
       "source_sha256": "a73db594e30b4b3261432fc8b1b454b79488731abc09d335b123e9aebb86bc90",
       "source_lines": 127,
-      "reader_sha256": "04fbab51d4f1375e2a075a91c7ea04f7906466ace4c06e6a2c4375503d945a74",
+      "reader_sha256": "4463fb19041cd44615e66460f2abbbedee1d055d08e8da1a0de9c504bb868552",
       "reader_lines": 106,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "OuroborosNaturalDensity/receipt.json",
-      "source_sha256": "3c37ea1726f7c4da8b2c7e8686e8294cdf554193bdec6cd9a29390d090368a6c",
-      "source_lines": 4570,
-      "reader_sha256": "d3d0ef596c9fa6d5148ffa1bc77cbedef927baab343f41a13909abdc365e8a52",
+      "source_sha256": "48f0c206f4471be9a94d9dc02998909c351646db5258f29e1b565d6b0a411578",
+      "source_lines": 4626,
+      "reader_sha256": "67ef80fe0e43cb5b03d5211fabdbbf763eedc4e28cb99346eed16865b1024773",
       "reader_lines": 4168,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "8d0e1150192b3673ac720da5044f600f06ca210bef80dd83f53080c0e85c0bff",
-      "source_lines": 71,
-      "reader_sha256": "5076f97c20ed041bc3197f9c21871bc36946493dbd59cb37e5dff675a1d09d55",
-      "reader_lines": 73,
+      "source_sha256": "41f2a635aeaa5d6e261e6ca3e9f8c3ff7a8e35e70bd0d2db9d246d3f743e433d",
+      "source_lines": 72,
+      "reader_sha256": "935d61e4739386bea2a42b639697e636d176f06a930e523861070e640ddd5318",
+      "reader_lines": 74,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "03deee44d191206f5989a3300fb17903ae39effe014a09f68a1318c676f91476",
-      "source_lines": 337,
-      "reader_sha256": "4e847a153ec72b1f505738b3812bd8585415012123f7773cb4e9d07c1e3185a6",
-      "reader_lines": 335,
+      "source_sha256": "8a9212ff3670cc78128c189b364f69289a2df2d202a577dd27b2cc13f89140be",
+      "source_lines": 346,
+      "reader_sha256": "61fca78883a7d806bce1fce5554520ca6fab71deb0c02ca03659908e79ead4b9",
+      "reader_lines": 344,
       "summary": "standalone reader metadata export"
     }
   ]

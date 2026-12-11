@@ -11,12 +11,12 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 @[expose] public section
 
 /-!
-# Definition sanity and non-vacuity witnesses for the challenge statements
+# Definition sanity and hypothesis-satisfiability witnesses for the challenge statements
 
 Every test is a named theorem about the frozen Spec definitions, proved by
 kernel evaluation (`decide`) or from Mathlib, with no `sorry`.
 
-* Non-vacuity: the single hypothesis of the four Spec theorems, a function
+* Hypothesis satisfiability: the single hypothesis of the four Spec theorems, a function
   `f : ℕ → ℝ` tending to `+∞`, is satisfiable. Two witnesses: `f n = n`, for
   which the conclusion is immediate at `k = 0`, and the slowly growing
   `f n = log n`, for which it is not.
