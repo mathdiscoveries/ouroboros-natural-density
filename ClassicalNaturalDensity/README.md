@@ -2,7 +2,7 @@
 
 **Author:** Tyler B. Hughes (AI systems generated and checked the Lean 4 proof and documentation).
 
-**Review Status:** The Lean 4 kernel checks the formal statements in this library (`0 sorry`, `0 admit`, `0 axiom`, `0 native_decide`, standard Lean axioms only); statement fidelity against the English claims was audited by AI systems, not by a human. **No human mathematician has yet refereed the proof.**
+**Review Status:** The Lean 4 kernel checks the formal statements in this library (`0 sorry`, `0 admit`, `0 native_decide`, standard Lean axioms only with zero custom/non-standard axioms); statement fidelity against the English claims was audited by AI systems, not by a human. **No human mathematician has yet refereed the proof.**
 
 **Priority Notice:** No priority is claimed for the classical Collatz (`3x + 1`) natural-density-one statement in any form. The mathematical statement builds on Tao (2022), and thirteen 2026 preprints and public Lean repositories cited below also claim this statement (we did not verify their proofs). This library provides a Lean 4 formalization accompanying the headline decimal last-digit Ouroboros result in `OuroborosNaturalDensity/`.
 

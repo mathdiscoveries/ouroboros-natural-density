@@ -12,18 +12,18 @@ project:
 
 classification:
   arxiv: ["math.NT", "math.DS"]
-  msc2020: ["11B37", "11B05", "37P99", "68V20"]
+  msc2020: ["11B37", "11B05", "37P99"]
 
 sources:
   - title: "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)"
     authors:
       - "Tyler B. Hughes"
-    id: "https://doi.org/10.5281/zenodo.25102049"
+    id: "https://mathdiscoveries.org/results/ouroboros-natural-density"
     type: paper
-    location: "https://doi.org/10.5281/zenodo.25102049"
+    location: "https://mathdiscoveries.org/results/ouroboros-natural-density"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ouroboros-natural-density."
+    note: "The companion paper. It states and proves in writing the compared statements of this package, and the Lean work formalizes them. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
   - title: "The Ouroboros Conjecture: Competing Attractors in Base 10 Among Last-Digit Collatz Maps"
     authors:
       - "Tyler B. Hughes"
