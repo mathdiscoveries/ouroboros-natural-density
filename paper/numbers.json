@@ -1,0 +1,634 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "all_claims_lean_kernel",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "axioms_unique_and_standard",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "receipt_pass_and_bound",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "leanchecker_external_replay_pass",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "classical_axioms_and_sanity_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "python_box_all_hit",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "odd_divisibility_and_positivity",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "zero_fixed_and_pos_preserved",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shortcut_equals_one_or_two_raw",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "decimal_fixed_and_4cycle",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "shell_cover_verified",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "siegel_dimension_constraint_fails",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "bib_counts_consistent",
+      "ok": true
+    }
+  ],
+  "input_params": [
+    {
+      "key": "box_total",
+      "note": "input_param: Section 1 Python box start horizon",
+      "raw": "10000"
+    },
+    {
+      "key": "shell_horizon",
+      "note": "input_param: Dyadic shell cover check horizon",
+      "raw": "3000"
+    }
+  ],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "b1_e2": {
+      "auxiliary": false,
+      "key": "b1_e2",
+      "note": "T_d starts in 1..10^2 reaching fixed point 1",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "b1_e3": {
+      "auxiliary": false,
+      "key": "b1_e3",
+      "note": "T_d starts in 1..10^3 reaching fixed point 1",
+      "ratio": null,
+      "raw": "38",
+      "tex": "38",
+      "word": "thirty-eight"
+    },
+    "b1_e4": {
+      "auxiliary": false,
+      "key": "b1_e4",
+      "note": "T_d starts in 1..10^4 reaching fixed point 1",
+      "ratio": null,
+      "raw": "118",
+      "tex": "118",
+      "word": "one hundred eighteen"
+    },
+    "b1_e5": {
+      "auxiliary": false,
+      "key": "b1_e5",
+      "note": "T_d starts in 1..10^5 reaching fixed point 1",
+      "ratio": null,
+      "raw": "345",
+      "tex": "345",
+      "word": "three hundred forty-five"
+    },
+    "b5_e2": {
+      "auxiliary": false,
+      "key": "b5_e2",
+      "note": "T_d starts in 1..10^2 entering 5-cycle",
+      "ratio": null,
+      "raw": "90",
+      "tex": "90",
+      "word": "ninety"
+    },
+    "b5_e3": {
+      "auxiliary": false,
+      "key": "b5_e3",
+      "note": "T_d starts in 1..10^3 entering 5-cycle",
+      "ratio": null,
+      "raw": "962",
+      "tex": "962",
+      "word": "nine hundred sixty-two"
+    },
+    "b5_e4": {
+      "auxiliary": false,
+      "key": "b5_e4",
+      "note": "T_d starts in 1..10^4 entering 5-cycle",
+      "ratio": null,
+      "raw": "9882",
+      "tex": "9882",
+      "word": "nine thousand eight hundred eighty-two"
+    },
+    "b5_e5": {
+      "auxiliary": false,
+      "key": "b5_e5",
+      "note": "T_d starts in 1..10^5 entering 5-cycle",
+      "ratio": null,
+      "raw": "99655",
+      "tex": "99{,}655",
+      "word": "ninety-nine thousand six hundred fifty-five"
+    },
+    "bib_full": {
+      "auxiliary": false,
+      "key": "bib_full",
+      "note": "Bibliography entries read directly from primary open-access texts",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "bib_total": {
+      "auxiliary": false,
+      "key": "bib_total",
+      "note": "Total bibliography entries",
+      "ratio": null,
+      "raw": "18",
+      "tex": "18",
+      "word": "eighteen"
+    },
+    "bib_unread": {
+      "auxiliary": false,
+      "key": "bib_unread",
+      "note": "Bibliography entries verified from metadata records only",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "box_hits": {
+      "auxiliary": false,
+      "key": "box_hits",
+      "note": "Starts in 1..10000 reaching <= 20 within 2000 T_d steps",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "box_total": {
+      "auxiliary": false,
+      "key": "box_total",
+      "note": "input_param: Section 1 Python box start horizon",
+      "ratio": null,
+      "raw": "10000",
+      "tex": "10{,}000",
+      "word": "ten thousand"
+    },
+    "cl_lambda_num": {
+      "auxiliary": false,
+      "key": "cl_lambda_num",
+      "note": "Numerator of Collatz Stage 1 contraction rate",
+      "ratio": null,
+      "raw": "966",
+      "tex": "966",
+      "word": "nine hundred sixty-six"
+    },
+    "cl_max": {
+      "auxiliary": false,
+      "key": "cl_max",
+      "note": "Collatz max steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "209",
+      "tex": "209",
+      "word": "two hundred nine"
+    },
+    "cl_p50": {
+      "auxiliary": false,
+      "key": "cl_p50",
+      "note": "Collatz median steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "57",
+      "tex": "57",
+      "word": "fifty-seven"
+    },
+    "cl_p90": {
+      "auxiliary": false,
+      "key": "cl_p90",
+      "note": "Collatz 90th percentile steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "108",
+      "tex": "108",
+      "word": "one hundred eight"
+    },
+    "cl_p99": {
+      "auxiliary": false,
+      "key": "cl_p99",
+      "note": "Collatz 99th percentile steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "147",
+      "tex": "147",
+      "word": "one hundred forty-seven"
+    },
+    "cor_claims": {
+      "auxiliary": false,
+      "key": "cor_claims",
+      "note": "Raw-map corollaries in Lean",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "cyc5_1": {
+      "auxiliary": false,
+      "key": "cyc5_1",
+      "note": "T_d(5)",
+      "ratio": null,
+      "raw": "13",
+      "tex": "13",
+      "word": "thirteen"
+    },
+    "cyc5_2": {
+      "auxiliary": false,
+      "key": "cyc5_2",
+      "note": "T_d^2(5)",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "cyc5_3": {
+      "auxiliary": false,
+      "key": "cyc5_3",
+      "note": "T_d^3(5)",
+      "ratio": null,
+      "raw": "10",
+      "tex": "10",
+      "word": "ten"
+    },
+    "dc_max": {
+      "auxiliary": false,
+      "key": "dc_max",
+      "note": "Decimal max steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "1443",
+      "tex": "1443",
+      "word": "one thousand four hundred forty-three"
+    },
+    "dc_p50": {
+      "auxiliary": false,
+      "key": "dc_p50",
+      "note": "Decimal median steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "61",
+      "tex": "61",
+      "word": "sixty-one"
+    },
+    "dc_p90": {
+      "auxiliary": false,
+      "key": "dc_p90",
+      "note": "Decimal 90th percentile steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "198",
+      "tex": "198",
+      "word": "one hundred ninety-eight"
+    },
+    "dc_p99": {
+      "auxiliary": false,
+      "key": "dc_p99",
+      "note": "Decimal 99th percentile steps to <= 20 on 1..10^5",
+      "ratio": null,
+      "raw": "435",
+      "tex": "435",
+      "word": "four hundred thirty-five"
+    },
+    "fc_7": {
+      "auxiliary": false,
+      "key": "fc_7",
+      "note": "F_c(7)",
+      "ratio": null,
+      "raw": "22",
+      "tex": "22",
+      "word": "twenty-two"
+    },
+    "fd_7": {
+      "auxiliary": false,
+      "key": "fd_7",
+      "note": "F_d(7)",
+      "ratio": null,
+      "raw": "50",
+      "tex": "50",
+      "word": "fifty"
+    },
+    "lean_decls": {
+      "auxiliary": false,
+      "key": "lean_decls",
+      "note": "Total audited declarations in Verify.lean",
+      "ratio": null,
+      "raw": "654",
+      "tex": "654",
+      "word": "six hundred fifty-four"
+    },
+    "lean_decls_cl": {
+      "auxiliary": false,
+      "key": "lean_decls_cl",
+      "note": "Audited declarations in ClassicalNaturalDensity",
+      "ratio": null,
+      "raw": "204",
+      "tex": "204",
+      "word": "two hundred four"
+    },
+    "lean_decls_cl_verify": {
+      "auxiliary": false,
+      "key": "lean_decls_cl_verify",
+      "note": "Audited queries in ClassicalNaturalDensity/Verify.lean",
+      "ratio": null,
+      "raw": "204",
+      "tex": "204",
+      "word": "two hundred four"
+    },
+    "lean_decls_dec": {
+      "auxiliary": false,
+      "key": "lean_decls_dec",
+      "note": "Audited declarations in OuroborosNaturalDensity",
+      "ratio": null,
+      "raw": "434",
+      "tex": "434",
+      "word": "four hundred thirty-four"
+    },
+    "lean_decls_head": {
+      "auxiliary": false,
+      "key": "lean_decls_head",
+      "note": "Audited declarations in NaturalDensityOne",
+      "ratio": null,
+      "raw": "16",
+      "tex": "16",
+      "word": "sixteen"
+    },
+    "lean_files": {
+      "auxiliary": false,
+      "key": "lean_files",
+      "note": "Lean library source files",
+      "ratio": null,
+      "raw": "39",
+      "tex": "39",
+      "word": "thirty-nine"
+    },
+    "lean_lines": {
+      "auxiliary": false,
+      "key": "lean_lines",
+      "note": "Lean library source lines",
+      "ratio": null,
+      "raw": "39947",
+      "tex": "39{,}947",
+      "word": "thirty-nine thousand nine hundred forty-seven"
+    },
+    "m3": {
+      "auxiliary": false,
+      "key": "m3",
+      "note": "Mean 3-adic valuation per step under pi",
+      "ratio": null,
+      "raw": "4/15",
+      "tex": "4/15",
+      "word": null
+    },
+    "m5": {
+      "auxiliary": false,
+      "key": "m5",
+      "note": "Mean 5-adic valuation per step under pi",
+      "ratio": null,
+      "raw": "1/6",
+      "tex": "1/6",
+      "word": null
+    },
+    "m7": {
+      "auxiliary": false,
+      "key": "m7",
+      "note": "Mean 7-adic valuation per step under pi",
+      "ratio": null,
+      "raw": "1/30",
+      "tex": "1/30",
+      "word": null
+    },
+    "main_claims": {
+      "auxiliary": false,
+      "key": "main_claims",
+      "note": "Main shortcut theorems in Lean",
+      "ratio": "2 of 2",
+      "raw": "2/2",
+      "tex": "2 of 2",
+      "word": null
+    },
+    "ond_source_files": {
+      "auxiliary": false,
+      "key": "ond_source_files",
+      "note": "OuroborosNaturalDensity source files hashed in receipt.json",
+      "ratio": null,
+      "raw": "20",
+      "tex": "20",
+      "word": "twenty"
+    },
+    "orb7_cl_peak": {
+      "auxiliary": false,
+      "key": "orb7_cl_peak",
+      "note": "Peak value in T_c orbit of 7",
+      "ratio": null,
+      "raw": "26",
+      "tex": "26",
+      "word": "twenty-six"
+    },
+    "orb7_cl_steps": {
+      "auxiliary": false,
+      "key": "orb7_cl_steps",
+      "note": "Steps for T_c orbit of 7 to reach 1",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "orb7_dec_2": {
+      "auxiliary": false,
+      "key": "orb7_dec_2",
+      "note": "Second iterate T_d^2(7)",
+      "ratio": null,
+      "raw": "63",
+      "tex": "63",
+      "word": "sixty-three"
+    },
+    "orb7_dec_3": {
+      "auxiliary": false,
+      "key": "orb7_dec_3",
+      "note": "Third iterate T_d^3(7)",
+      "ratio": null,
+      "raw": "95",
+      "tex": "95",
+      "word": "ninety-five"
+    },
+    "orb7_dec_4": {
+      "auxiliary": false,
+      "key": "orb7_dec_4",
+      "note": "Fourth iterate T_d^4(7)",
+      "ratio": null,
+      "raw": "238",
+      "tex": "238",
+      "word": "two hundred thirty-eight"
+    },
+    "orb7_dec_peak": {
+      "auxiliary": false,
+      "key": "orb7_dec_peak",
+      "note": "Peak value in T_d orbit of 7",
+      "ratio": null,
+      "raw": "1288",
+      "tex": "1288",
+      "word": "one thousand two hundred eighty-eight"
+    },
+    "orb7_dec_steps": {
+      "auxiliary": false,
+      "key": "orb7_dec_steps",
+      "note": "Steps for T_d orbit of 7 to reach 5",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "pi_0": {
+      "auxiliary": false,
+      "key": "pi_0",
+      "note": "Numerator of stationary distribution pi(0)",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "pi_1": {
+      "auxiliary": false,
+      "key": "pi_1",
+      "note": "Numerator of stationary distribution pi(1)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
+    "pi_2": {
+      "auxiliary": false,
+      "key": "pi_2",
+      "note": "Numerator of stationary distribution pi(2)",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "pi_3": {
+      "auxiliary": false,
+      "key": "pi_3",
+      "note": "Numerator of stationary distribution pi(3)",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
+    "pi_4": {
+      "auxiliary": false,
+      "key": "pi_4",
+      "note": "Numerator of stationary distribution pi(4)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "pi_den": {
+      "auxiliary": false,
+      "key": "pi_den",
+      "note": "Denominator of stationary distribution pi",
+      "ratio": null,
+      "raw": "15",
+      "tex": "15",
+      "word": "fifteen"
+    },
+    "rho_h": {
+      "auxiliary": false,
+      "key": "rho_h",
+      "note": "Exact product of archimedean multipliers rho_H for T_d",
+      "ratio": null,
+      "raw": "945/1024",
+      "tex": "945/1024",
+      "word": null
+    },
+    "sanity_checks": {
+      "auxiliary": false,
+      "key": "sanity_checks",
+      "note": "Concrete step, orbit, and separation checks in Sanity.lean",
+      "ratio": null,
+      "raw": "32",
+      "tex": "32",
+      "word": "thirty-two"
+    },
+    "sanity_theorems": {
+      "auxiliary": false,
+      "key": "sanity_theorems",
+      "note": "Total sanity theorems in OuroborosNaturalDensity/Sanity.lean",
+      "ratio": null,
+      "raw": "34",
+      "tex": "34",
+      "word": "thirty-four"
+    },
+    "shell_horizon": {
+      "auxiliary": false,
+      "key": "shell_horizon",
+      "note": "input_param: Dyadic shell cover check horizon",
+      "ratio": null,
+      "raw": "3000",
+      "tex": "3000",
+      "word": "three thousand"
+    },
+    "siegel_factor": {
+      "auxiliary": false,
+      "key": "siegel_factor",
+      "note": "(p - 1)^2 factor at p = 10",
+      "ratio": null,
+      "raw": "81",
+      "tex": "81",
+      "word": "eighty-one"
+    },
+    "tc_7": {
+      "auxiliary": false,
+      "key": "tc_7",
+      "note": "T_c(7)",
+      "ratio": null,
+      "raw": "11",
+      "tex": "11",
+      "word": "eleven"
+    },
+    "td_7": {
+      "auxiliary": false,
+      "key": "td_7",
+      "note": "T_d(7)",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "total_claims": {
+      "auxiliary": false,
+      "key": "total_claims",
+      "note": "Total numbered results in Lean",
+      "ratio": "4 of 4",
+      "raw": "4/4",
+      "tex": "4 of 4",
+      "word": null
+    }
+  }
+}

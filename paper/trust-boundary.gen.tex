@@ -1,0 +1,70 @@
+\hcsMarkTBLoaded
+\DeclareRobustCommand{\hcsTBNoteMark}[1]{\raisebox{0.35em}{\scalebox{0.7}{#1}}\kern1.25pt\relax}
+
+\newcommand{\tbVerificationScope}{%
+  \hcsTrustAttest{scope}%
+  \hcsMarkTBScopeRendered
+  \textbf{\color{hcsNavy}Verification Scope:}\hspace{4pt}{\hcsScopePillSize\statuswarn{Not journal refereed}}\hfill\textbf{\color{hcsNavy}Verification Summary:} Section~\ref{sec:trust-boundary}.\\[3.5pt]
+  Main results: 2 of 2 in Lean Kernel (100\%)\\
+  Abstract claims: 4 of 4 in Lean Kernel (100\%)
+}
+
+\newcommand{\tbFullTrustBoundarySection}{%
+\begin{trustboundarysection}[Formal Verification Summary]\label{sec:trust-boundary}
+\hcsTrustAttest{section}
+
+\noindent\textbf{\sffamily\color{hcsNavy}Verification Overview:}
+\begin{enumerate}[leftmargin=1.5em, itemsep=1pt, topsep=1.5pt]
+  \item \textbf{Lean 4 Kernel \& Toolchain:} leanprover/lean4:v4.35.0; committed axiom transcript (axioms.out) for archived Lean 4 sources (654 explicitly queried declarations); no independent third-party kernel replay recorded; standard axioms only (propext, Classical.choice, Quot.sound).
+  \item \textbf{Companion Verification Dossier:} Full verbatim Lean 4 definitions and theorem signatures (4 core definitions, 4 theorem signatures), 1 of 1 hypothesis-satisfiability check and 6 standalone sanity checks checked by the kernel build, semantic domain-guard notes, and per-file SHA-256 checksums are published in the accompanying Companion Verification Dossier PDF.
+  \item \textbf{External Artifacts \& Remaining Claims:} No external certificate artifacts are required; every tracked claim is proved in Lean~4 without external certificates (none relies solely on an informal proof or remains open).
+\end{enumerate}
+
+\begin{trustflowbox}[top=3pt,bottom=3pt,before skip=3pt,after skip=3pt]{Reader's Trust-Flow Architecture (Distinct Evidence Paths to Claim Totals)}
+\centering
+\begin{tikzpicture}[
+  node distance=0.12cm and 0.40cm,
+  lane/.style={rectangle, rounded corners=2pt, draw=hcsNavy, fill=hcsTint, line width=0.65pt, inner sep=2.2pt, text width=3.95cm, align=center, font=\sffamily\fontsize{6.9}{8.0}\selectfont},
+  amber/.style={lane, draw=hcsGold!80!black, fill=hcsAmberBg, text width=3.35cm},
+  muted/.style={lane, draw=hcsMuted, fill=hcsPanel},
+  summary/.style={rectangle, rounded corners=2pt, draw=hcsDarkNavy, fill=white, line width=0.9pt, inner sep=3.5pt, text width=5.05cm, align=left, font=\sffamily\fontsize{7.0}{8.2}\selectfont},
+  arr/.style={->, >=Stealth, line width=0.8pt, color=hcsNavy}
+]
+  \node[lane] (kern) {\textbf{\color{hcsNavy}Pure Lean 4 Kernel}\\4 of 4 proved claims (std axioms)\\(all claims; 4 in abstract, 2 in main)};
+  \node[amber, left=0.45cm of kern] (defs) {\textbf{\color{hcsDarkNavy}Verification Dossier}\\Verbatim Lean defs + sigs\\+ domain-guard notes};
+  \node[summary, right=0.50cm of kern] (out) {\raggedright \textbf{\color{hcsDarkNavy}Paper Claim Totals}\\[2pt]\textbf{Main:} 2 of 2 Lean (100\%)\\\textbf{Abstract:} 4 of 4 Lean (100\%)\\\textbf{All claims:} 4 of 4 Lean (100\%)\\\textbf{Open:} 0 of 4 claims (all claims; 0 in abstract, 0 in main), excluded from proved denominators};
+  \draw[arr, color=hcsNavy] (defs.east) -- (kern.west);
+  \draw[arr, color=hcsNavy] (kern.east) -- (out.west);
+\end{tikzpicture}
+\end{trustflowbox}
+
+\begin{auditstripbox}[top=3pt,bottom=3pt,before skip=3pt,after skip=3pt]{Verification Status: Committed Axiom Receipt}
+\raggedright\setlength{\lineskip}{2.5pt}
+\noindent \statuswarn{Third-party kernel replay: not yet recorded}\hspace{4pt}\statuspass{sorry/admit: 0}\hspace{4pt}\statuspass{native\_decide: 0}\hspace{4pt}\statuspass{Custom axioms \& meta: 0}\par\vspace{2.5pt}
+\noindent \statuspass{Axiom queries: 654/654 queried}\hspace{4pt}\statuswarn{Statement audit: 4/4 exact (automated check only)}\par\vspace{2.5pt}
+\noindent \statuswarn{Witnesses: 1/1 + 6 sanity checks in Sanity.lean / receipt.json and axioms.out (committed receipt)}\hspace{4pt}\statuswarn{Not journal refereed}\par
+\end{auditstripbox}
+
+{\fontsize{7.6}{9.0}\selectfont\setlength{\tabcolsep}{4.5pt}\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}\renewcommand{\arraystretch}{0.95}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\caption{Claim-to-Lean~4 verification map for tracked statements in this paper.\hcsTBNoteMark{a}}\label{tab:trust-ledger}\\
+\hcstoprule
+\textbf{Paper Statement} & \textbf{Proof Tier} & \textbf{Lean~4 Declaration / Scope} \\
+\midrule
+\endfirsthead
+\hcstoprule
+\textbf{Paper Statement} & \textbf{Proof Tier} & \textbf{Lean~4 Declaration / Scope} \\
+\midrule
+\endhead
+\hcsbottomrule
+\endfoot
+\endlastfoot
+Thm.~\ref*{thm:collatz}: Collatz shortcut map: natural density one & \tierlean & \texttt{Natural\penalty5000{}Density\penalty5000{}One.\allowbreak{}collatz\_\allowbreak{}shortcut\_\allowbreak{}natural\_\allowbreak{}density\_\allowbreak{}one} \\
+Cor.~\ref*{cor:collatz-raw}: Raw Collatz map: natural density one & \tierlean & \texttt{Natural\penalty5000{}Density\penalty5000{}One.\allowbreak{}collatz\_\allowbreak{}raw\_\allowbreak{}natural\_\allowbreak{}density\_\allowbreak{}one} \\
+Thm.~\ref*{thm:decimal}: Decimal shortcut map: natural density one & \tierlean & \texttt{Natural\penalty5000{}Density\penalty5000{}One.\allowbreak{}ouroboros\_\allowbreak{}shortcut\_\allowbreak{}natural\_\allowbreak{}density\_\allowbreak{}one} \\
+Cor.~\ref*{cor:decimal-raw}: Raw decimal map: natural density one & \tierlean & \texttt{Natural\penalty5000{}Density\penalty5000{}One.\allowbreak{}ouroboros\_\allowbreak{}raw\_\allowbreak{}natural\_\allowbreak{}density\_\allowbreak{}one} \\*
+\noalign{\nobreak\kern 2.5pt\nobreak{\color{hcsNavy}\hrule height 1.1pt}\nobreak\kern 2.5pt}
+\multicolumn{3}{@{}p{\textwidth}@{}}{{\raggedright\sffamily\fontsize{7.2}{8.8}\selectfont\color{hcsMuted}\hcsTBNoteMark{a}Allowed pure-kernel axioms: \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}. Actual axioms are read directly from the recorded axiom output. Verification digest: 8b705d14a965; provenance details are archived in the Companion Verification Dossier. Green status badges mark kernel- or receipt-verified checks; amber badges mark committed receipts or audits awaiting independent human refereeing.}} \\
+\end{longtable}}
+\end{trustboundarysection}
+}

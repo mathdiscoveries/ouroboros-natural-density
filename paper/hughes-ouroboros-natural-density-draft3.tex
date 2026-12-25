@@ -1,0 +1,756 @@
+\documentclass{hughes-article}
+
+\seriesaccent{MATHDISCOVERIES}
+\seriesmain{Dynamical Systems Preprint}
+\articletype{Research Preprint}
+\draftnotice{AI-assisted preprint. No human mathematician has yet refereed the proof.}
+
+\title{Natural Density One for Almost Bounded Decimal Last-Digit Orbits, with a Lean 4 Formalization of the Collatz Case}
+\pdftitletext{Natural Density One for Almost Bounded Decimal Last-Digit Orbits, with a Lean 4 Formalization of the Collatz Case}
+
+\author{Tyler B.\ Hughes}
+\affiliations{Independent Researcher, United States}
+\suppinfo{}
+\paperdate{December 10, 2026}
+
+\graphicalabstract{%
+  \includegraphics[width=0.96\linewidth]{figures/hero_graphic.png}%
+}
+
+\abstracttext{%
+  We prove in pure-kernel Lean~4 that almost all positive integers reach almost bounded values in natural density under the decimal last-digit map. This decimal result was not found in our logged prior-work searches, and we formalize the classical Collatz case alongside it. Specifically, for every $f : \mathbb{N} \to \mathbb{R}$ with $f(n) \to +\infty$, the proportion of $n \in \{1,\dots,N\}$ with $T^k(n) \le f(n)$ for some $k \ge 0$ tends to $1$, where $T$ halves even $n$ and sends odd $n$ to the decimal shortcut $(d(n)n+1)/2$, the raw decimal map $d(n)n+1$ ($d(n)$ the last decimal digit), the classical Collatz shortcut $(3n+1)/2$, or the raw Collatz map $3n+1$. For Collatz, Tao proved logarithmic density one and earlier 2026 preprints and Lean repositories claim the natural-density-one upgrade (including zero-hypothesis Lean and linear-forms-free proofs); we claim no priority on Collatz. All 4 of 4 results (2 of 2 shortcut theorems, 2 raw-map corollaries) are verified across 654 audited declarations with standard axioms and no external hypotheses. No rate, uniform bound, or all-orbit claim is proved. Companion page and archive: \url{https://mathdiscoveries.org/results/ouroboros-natural-density}.%
+}
+
+\input{numbers.gen.tex}
+\input{trust-boundary.gen.tex}
+\verificationscope{\tbVerificationScope}
+
+\msccodes{11B37, 11B05, 37P99, 68V20}
+\keywords{decimal last-digit map, natural density, almost bounded values, Collatz map, Lean 4}
+\footerleft{AI-assisted preprint $\cdot$ Not yet journal-refereed}
+\footerright{mathdiscoveries.org (2026)}
+\titleformat{\section}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}\thesection.\hspace{4pt}}{0pt}{}
+\titleformat{name=\section,numberless}[block]{\raggedright\sffamily\bfseries\fontsize{9.5}{11.5}\selectfont\color{hcsNavy}}{{\color{hcsNavy}\rule[0.3pt]{5.5pt}{5.5pt}}\hspace{5pt}}{0pt}{}
+
+\newcommand{\Tc}{T_{\mathrm{c}}}
+\newcommand{\Fc}{F_{\mathrm{c}}}
+\newcommand{\Td}{T_{\mathrm{d}}}
+\newcommand{\Fd}{F_{\mathrm{d}}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\lean}[1]{\mbox{\texttt{#1}}}
+
+\begin{document}
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+Start with a positive integer. Halve it if even, or triple it and add one if
+odd, and repeat. The Collatz conjecture asserts that every starting value
+reaches $1$. It remains open. What has been proved concerns almost all starting
+values rather than all of them, and how low their orbits descend.
+
+Tao~\cite{tao2022} proved a strong almost-all bound for the least orbit value
+$\mathrm{Col}_{\min}(N)$. For every function $f$ on the positive integers with
+$f(N)\to+\infty$, one has $\mathrm{Col}_{\min}(N)<f(N)$ for almost all $N$ in
+\emph{logarithmic density} (Theorem~1.3 of~\cite{tao2022}). Natural density,
+the limiting proportion of integers in $\{1,\dots,N\}$, is strictly stronger
+(Section~\ref{sec:setup}). Tao remarked that ``it is plausible that some
+refinement of the arguments below will allow one to replace logarithmic density
+by natural density in the definition of `almost all'\,'' (Remark~1.4
+of~\cite{tao2022}).
+
+This paper presents pure-kernel Lean~4 proofs of the natural-density statement
+for the classical Collatz map and for a companion decimal last-digit map. Our
+unified four-stage proof avoids linear forms in logarithms. Write
+$\NN=\{0,1,2,\dots\}$ and let $d(n)=n\bmod 10$ be the last decimal digit of
+$n$. Define four maps $\NN\to\NN$ sending every even $n$ to $n/2$ and every
+odd $n$ to
+\begin{equation}\label{eq:maps}
+\begin{aligned}
+  \Fc(n)&=3n+1, &\qquad \Tc(n)&=\frac{3n+1}{2},\\[2pt]
+  \Fd(n)&=d(n)\,n+1, &\qquad \Td(n)&=\frac{d(n)\,n+1}{2}.
+\end{aligned}
+\end{equation}
+Here $\Fc$ is the Collatz map and $\Tc$ is its shortcut form. Similarly, $\Fd$
+is the decimal last-digit (Ouroboros) map defined in~\cite{hughes2026ouroboros}
+and $\Td$ is its shortcut form. For odd $n$, the digit $d(n)$ is odd, so
+$3n+1$ and $d(n)\,n+1$ are even and all divisions by $2$ are exact. Write $T^k$
+for the $k$-fold iterate of $T$, with $T^0(n)=n$ and $k\ge 0$.
+
+\begin{highlightbox}
+\begin{theorem}[Collatz shortcut map: natural density one]\label{thm:collatz}
+For every function $f\colon\NN\to\RR$ with $f(n)\to+\infty$ as $n\to\infty$,
+\[
+  \lim_{N\to\infty}\frac{1}{N}\,
+  \#\bigl\{\,n\in\{1,\dots,N\}:\ \exists\,k\ge 0,\
+  \Tc^{\,k}(n)\le f(n)\,\bigr\}=1 .
+\]
+\end{theorem}
+
+\begin{corollary}[Raw Collatz map: natural density one]\label{cor:collatz-raw}
+For every function $f\colon\NN\to\RR$ with $f(n)\to+\infty$ as $n\to\infty$,
+\[
+  \lim_{N\to\infty}\frac{1}{N}\,
+  \#\bigl\{\,n\in\{1,\dots,N\}:\ \exists\,k\ge 0,\
+  \Fc^{\,k}(n)\le f(n)\,\bigr\}=1 .
+\]
+\end{corollary}
+
+\begin{theorem}[Decimal shortcut map: natural density one]\label{thm:decimal}
+For every function $f\colon\NN\to\RR$ with $f(n)\to+\infty$ as $n\to\infty$,
+\[
+  \lim_{N\to\infty}\frac{1}{N}\,
+  \#\bigl\{\,n\in\{1,\dots,N\}:\ \exists\,k\ge 0,\
+  \Td^{\,k}(n)\le f(n)\,\bigr\}=1 .
+\]
+\end{theorem}
+
+\begin{corollary}[Raw decimal map: natural density one]\label{cor:decimal-raw}
+For every function $f\colon\NN\to\RR$ with $f(n)\to+\infty$ as $n\to\infty$,
+\[
+  \lim_{N\to\infty}\frac{1}{N}\,
+  \#\bigl\{\,n\in\{1,\dots,N\}:\ \exists\,k\ge 0,\
+  \Fd^{\,k}(n)\le f(n)\,\bigr\}=1 .
+\]
+\end{corollary}
+\end{highlightbox}
+
+All \val{total_claims} results are proved in Lean~4 on
+Mathlib~\cite{lean4,mathlib2020} using only the three standard axioms and zero
+external hypotheses (Section~\ref{sec:trust-boundary}). Each raw-map corollary
+follows from its shortcut theorem because every shortcut orbit lies inside the
+raw orbit (Section~\ref{sec:proofs}).
+
+\begin{remark}[What is not proved]\label{rem:scope}
+The threshold $f$ must tend to $+\infty$. The theorems give no single constant
+$C$ such that almost all $n$ attain an iterate at most $C$. For the Collatz map
+in logarithmic density, Tao calls that constant-bound question ``likely to be
+almost as hard to settle as the full Collatz conjecture'' (Remark~1.4
+of~\cite{tao2022}). The results are qualitative limits with no convergence
+rate, no uniformity in $f$, and no claim about every orbit or universal cycle
+entry.
+\end{remark}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/discovery_architecture.png}
+  \caption{Proof architecture and verification tiers. Column~(i) lists the four
+    natural-density-one limit theorems (Collatz first, then decimal
+    last-digit). Column~(ii) summarizes the four-stage proof avoiding linear
+    forms in logarithms. Column~(iii) records the pure-kernel Lean~4 coverage
+    (read from the committed axiom receipt) alongside unsettled questions and
+    deferred rate-export work. For the Collatz map, equivalent statements are
+    claimed in earlier
+    preprints~\cite{allikvere2026,nashida2026,petojevic2026}; no priority is
+    claimed (Section~\ref{sec:prior}).}
+  \label{fig:architecture}
+\end{figure*}
+
+\paragraph{Earlier work on the same statement.}
+For Collatz, equivalent natural-density statements are claimed in multiple 2026
+preprints and Lean repositories: Allikvere~\cite{allikvere2026},
+Nashida~\cite{nashida2026,nashida2026barrier}, Leen~\cite{leen2026},
+Parzy~\cite{parzy2026}, Petojevi\'c--Tamura~\cite{petojevic2026},
+Chuhadar~\cite{chuhadar2026}, Pang~\cite{pang2026}, and four web-hosted
+records in Section~\ref{sec:prior} (Mazur, Al-Jammas--Kolpakov--Luo,
+\path{fourier_wren}, \path{moreisee}), including zero-hypothesis Lean~4
+(\cite{nashida2026barrier,chuhadar2026,pang2026}) and linear-forms-free routes
+(\cite{petojevic2026,chuhadar2026}); Shaik~\cite{shaik2026} formalizes
+$(\log n)^{A_{\mathrm{FP}}}U(n)$ ($A_{\mathrm{FP}}\approx 9.9911$). We did
+not verify any external proof and claim no priority for Theorem~\ref{thm:collatz}
+or Corollary~\ref{cor:collatz-raw}. What remains distinct in our logged searches
+(Section~\ref{sec:prior}) is Theorem~\ref{thm:decimal} and
+Corollary~\ref{cor:decimal-raw} for the variable-multiplier decimal map (odd
+multipliers $1,3,5,7,9$, neither constant nor all coprime to~$10$), proved
+alongside Collatz in one pure-kernel Lean~4 architecture without linear forms in
+logarithms (Figure~\ref{fig:architecture}). Earlier
+work~\cite{hughes2026ouroboros} proved only $f(n)=n-1$ for $\Fd$.
+
+\paragraph{Paper organization and finite illustration.}
+First, Section~\ref{sec:setup} fixes definitions and examples; second,
+Section~\ref{sec:proofs} gives the reductions and four-stage proof mechanisms;
+third, Sections~\ref{sec:computation}--\ref{sec:trust-boundary} record build,
+replay, and trust-boundary data; fourth,
+Sections~\ref{sec:prior}--\ref{sec:data} cover prior work, open questions, and
+archival links. Below, iterating $\Td$ on $1\le n\le 10^4$ shows all
+\val{box_hits} of \val{box_total} starts dip to $\le 20$ within $2000$ steps
+(illustrative only, not evidence for a constant bound).
+
+\begin{pythonbox}{Concept in Action: orbits of the decimal shortcut map}
+\begin{Verbatim}[fontsize=\scriptsize]
+def T(n):  # decimal shortcut map
+    return n // 2 if n % 2 == 0 else ((n % 10) * n + 1) // 2
+def dips(n, bound, steps=2000):  # some iterate <= bound?
+    for _ in range(steps):
+        if n <= bound:
+            return True
+        n = T(n)
+    return n <= bound
+N = 10**4
+print(sum(dips(n, 20) for n in range(1, N + 1)), 'of', N)
+\end{Verbatim}
+\end{pythonbox}
+
+\section{Definitions, Notation, and Setup}\label{sec:setup}
+
+\begin{definition}[The four maps]\label{def:maps}
+The maps $\Fc,\Tc,\Fd,\Td\colon\NN\to\NN$ send even $n$ to $n/2$ and odd $n$ to
+the formulas in~\eqref{eq:maps}. Namespace \path{NaturalDensityOne} defines
+them as \path{collatzRaw}, \path{collatzShortcut}, \path{ouroRaw}, and
+\path{ouroShortcut}, with \path{ouroShortcut}~$n$ written
+\[
+  \text{\lean{if n \% 2 = 0 then n / 2 else ((n \% 10) * n + 1) / 2}}
+\]
+using natural-number division and remainder.
+\end{definition}
+
+Each map fixes $0$ and preserves the positive integers. Because every density
+counts $n\in\{1,\dots,N\}$, the value at $0$ plays no role.
+
+\begin{definition}[Densities]\label{def:density}
+For $A\subseteq\NN_{\ge 1}$, the \emph{natural density} is
+$\lim_{N\to\infty}\#(A\cap[1,N])/N$ and the \emph{logarithmic density} is
+$\lim_{N\to\infty}\bigl(\sum_{n\in A,\,n\le N}1/n\bigr)\big/
+\bigl(\sum_{n\le N}1/n\bigr)$, when the limits exist.
+\end{definition}
+
+Natural density one implies logarithmic density one, while the converse fails
+(Section~1.3 of~\cite{ggm2022}).
+
+\paragraph{Lean conventions and hand-checked examples.}
+Each Lean theorem takes one hypothesis,
+\texttt{Filter.\allowbreak Tendsto} $f$ \texttt{atTop} \texttt{atTop}
+for $f\colon\NN\to\RR$. It concludes that the real ratio
+$\#\{n\in\{1,\dots,N\}:\exists\,k\in\NN,\,(T^k(n):\RR)\le f(n)\}/N$ tends to
+$1$. Allowing $k=0$ counts every $n\le f(n)$. Lean's totalized $0/0=0$ at $N=0$
+is invisible along \texttt{atTop}, and $f(0)$ is unused. Two sanity theorems
+(\path{diverging_function_exists} and \path{slow_diverging_function_exists})
+witness hypothesis satisfiability using $f(n)=n$ and $f(n)=\log n$, alongside
+\val{sanity_checks} concrete step, orbit, and separation checks.
+
+At $n=7$, we have $\Tc(7)=\val{tc_7}$, $\Fc(7)=\val{fc_7}$,
+$\Td(7)=\val{td_7}$, and $\Fd(7)=\val{fd_7}$. All four equalities appear as
+kernel-checked sanity witnesses in Section~\ref{sec:trust-boundary}. Under
+$\Tc$, the orbit of $7$ hits $1$ in \val{orb7_cl_steps} steps with peak
+\val{orb7_cl_peak}. Under $\Td$, it runs
+$7\to\val{td_7}\to\val{orb7_dec_2}\to\val{orb7_dec_3}\to\val{orb7_dec_4}\to\cdots$,
+peaking at \val{orb7_dec_peak} before reaching $5$ after \val{orb7_dec_steps}
+steps. Furthermore, $\Td(1)=1$ and
+$5\to\val{cyc5_1}\to\val{cyc5_2}\to\val{cyc5_3}\to 5$
+(\path{ouroShortcut_fixes_one}, \path{ouroShortcut_cycle_five}). Whether $\Td$
+admits other positive cycles or unbounded orbits is open.
+
+\paragraph{Origin of the decimal map.}
+The working draft~\cite{hughes2026ouroboros} introduces $n\mapsto (n\bmod b)\,n+1$
+for odd $n$, conjectures every positive base-$10$ orbit reaches $1$ or $5$
+(Conjecture~2), and proves $f(n)=n-1$ (Corollary~4) via the $11/100$-moment
+rate $996423/1000000$ (Theorem~3), parity bijection mod $5\cdot 2^k$
+(Lemma~14), and stationary law $\pi$. It states no arbitrary-threshold theorem, was generated and checked by AI
+systems without human refereeing, and was not re-verified here.
+
+\section{Proof of the Main Results}\label{sec:proofs}
+
+Two self-contained Lean~4 libraries prove Theorems~\ref{thm:collatz}
+and~\ref{thm:decimal}: \texttt{ClassicalNaturalDensity} for $\Tc$ and
+\texttt{OuroborosNaturalDensity} for $\Td$. Below we prove both short
+reductions in full and give the mechanism and Lean theorem names for each
+analytic stage. Every named intermediate theorem or lemma appears in the
+audited axiom receipt. The automated statement-fidelity audit covers the four
+headline results of Section~\ref{sec:intro}.
+
+\paragraph{Reduction 1: from exceptional sets to the limit.}
+Fix $T$ and $f$. Partition $\{1,\dots,N\}$ into starts with some
+$T^k(n)\le f(n)$ and the complementary \emph{exceptional} starts satisfying
+$f(n)<T^k(n)$ for all $k\ge 0$. The density ratio then equals $1-E(N)/N$. Thus
+the ratio tends to $1$ whenever, for every $\varepsilon>0$, one has
+$E(N)/N\le\varepsilon$ for all sufficiently large $N$
+(\path{tendsto_one_of_exceptional_le}).
+
+\paragraph{Reduction 2: from shortcut maps to raw maps.}
+For even $n$, $\Tc(n)=\Fc(n)$. For odd $n$, $\Fc(n)=3n+1$ is even, so
+$\Tc(n)=\Fc(\Fc(n))$. Every $\Tc$-iterate therefore lies in the $\Fc$-orbit
+(\path{tcl_eq_colRaw_iterate}, \path{tcl_iterate_mem_colRaw_orbit}; cf.\
+$\mathrm{Col}_2$ in~\cite{tao2022}). Consequently, the counted set for $\Fc$
+contains that for $\Tc$, proving Corollary~\ref{cor:collatz-raw} from
+Theorem~\ref{thm:collatz} (in Lean, the raw Collatz corollary routes
+equivalently through \path{colMinRaw}). Replacing $3$ by $d(n)$ gives
+Corollary~\ref{cor:decimal-raw} from Theorem~\ref{thm:decimal}
+(\path{T10_eq_F10_iter}, \path{T10_iter_subset_F10_iter}).
+
+\paragraph{Common four-stage setup.}
+We present the decimal map $T=\Td$ and note the simpler classical
+specializations for $\Tc$. Say $n$ \emph{reaches} $x$ if $T^k(n)\le x$ for some
+$k\ge 0$, and let $P_x(n)$ be the first iterate $\le x$ (undefined otherwise).
+For finite nonempty $J\subseteq\NN_{\ge 1}$, define the \emph{harmonic
+probability}
+$H_J(P)=\bigl(\sum_{n\in J,\,P(n)}1/n\bigr)/\bigl(\sum_{n\in J}1/n\bigr)$.
+Fix $\alpha=10001/10000$ ($\alpha=1001/1000$ for $\Tc$). Call
+$W(z)=(\lfloor z\rfloor,\lfloor z^\alpha\rfloor]\cap\NN$ a \emph{wide window}
+and $(X,2X]\cap\NN$ a \emph{dyadic shell}.
+
+\paragraph{Stage 1: fractional moments.}
+First, we establish exponential contraction of a small fractional slope moment.
+Along a fixed length-$k$ parity word $w$ starting in class $s\pmod 5$, one has
+$2^k T^k(n)=An+B$, where $A(w)$ is the product of odd-step multipliers.
+Averaged uniformly over all $2^k$ words,
+\[
+  \frac{1}{2^k}\sum_{w}\Bigl(\frac{A(w)}{2^k}\Bigr)^{11/100}
+  \le \frac{1000000}{837748}\Bigl(\frac{996423}{1000000}\Bigr)^{k}
+\]
+for every $k$ and $s$ (\path{forward_fractional_moment_le}). The proof uses the
+weights \path{stage1U} and the parity bijection modulo $5\cdot 2^k$
+of~\cite{hughes2026ouroboros}. For $\Tc$, the mean of $\sqrt{A/4^k}$ over $k$
+two-step blocks is at most $(\val{cl_lambda_num}/1000)^{2k}$
+(\path{cl_block_fractional_moment_le}).
+
+\paragraph{Stage 2: tagged Fourier decay.}
+Second, we bound tagged character sums of the affine output to all logarithmic
+orders. Fix length $m$, odd modulus $q\ge 2$, and primitive frequency $\xi$
+with $\gcd(\xi,q)=1$. For starting class $s\pmod 5$ and parity word $w$ of
+length $m$ ending in class $u(s,w)$, average the additive character over
+uniform starting residues $s+5W$ ($W\bmod q$):
+\[
+  h(s,w)=\frac{1}{q}\sum_{W\bmod q}
+  e\Bigl(\frac{\xi\,\overline{2^m}\,(A(s+5W)+B)}{5q}\Bigr),
+\]
+where $e(t)=\exp(2\pi i t)$ and $\overline{2^m}\cdot 2^m\equiv 1\pmod{5q}$.
+This average vanishes unless $q\mid A$ (\path{haarCharAvg_eq}). Let
+$\pi=(\val{pi_0},\val{pi_1},\val{pi_2},\val{pi_3},\val{pi_4})/\val{pi_den}$ be
+the stationary mod-$5$ law under equal parities (\path{pi_stationary}), and let
+$F(A,s)$ be any complex \emph{tag} with $|F|\le 1$. Then
+\texttt{all\_\allowbreak orders\_\allowbreak tagged\_\allowbreak fourier\_\allowbreak decay} proves that for every $a\in\NN$ there
+exists $C_a$ such that
+\[
+  \Bigl|\sum_{s}\;\sum_{w:\,u(s,w)=u}\frac{1}{2^m}\,\frac{\pi(s)}{\pi(u)}\,
+  F(A,s)\,h(s,w)\Bigr|\le\frac{C_a}{(1+\log q)^a}
+\]
+uniformly in $m$, $u$, odd $q\ge 2$, $\gcd(\xi,q)=1$, and $|F|\le 1$. Running
+the parity word backward in length-$9$ blocks along the stationary mod-$5$
+chain tracks the prefix prephase and log-conductor
+$M=\log_2 Q_{\mathrm{eff}}$ ($q\le 5Q_{\mathrm{eff}}$); pairing two length-$9$
+loops at each $s\pmod 5$ (same start, end, and $A$, distinct $B$) contracts
+large prephases by a fixed factor $<1$ without changing $F(A,s)$. For
+$a\ge 1$, set $\eta=2^{-16a}$. Above an $\eta$-dependent threshold, one window
+of $W=\lceil (1002/1000)M/9\rceil$ blocks (\path{single_window_contraction_step})
+bounds short words ($m<9W$, forcing $A\ge Q_{\mathrm{eff}}/5\ge 2^{(995/1000)M}$)
+by $18\cdot 2^{-(39/10000)M}$ via Stage~1; for $m\ge 9W$, peeling $W$ blocks
+bounds large-product paths by $18\cdot 2^{-(39/10000)M}$ and uses
+\path{rev_window_few_large_phases_tendsto_zero} to contract the prefix sum by
+$\eta$ while keeping log-conductor $\ge M/200$. Small $M_0$ uses the trivial
+bound~$1$; large $M_0$ iterates $r=\lfloor(\log_2 M_0)/16\rfloor$ adaptive
+windows (\path{revTwistedSum_adaptive_windows}, order $\log\log q$), giving
+$\eta^r+18r\cdot 2^{-(39/10000)(1/200)^r M_0}=O_a((1+\log q)^{-a})$ since
+$(1/200)^r M_0\ge\sqrt{M_0}$. For $\Tc$
+(no mod-$5$ chart, $q=3^j$, $j\ge 1$, $3\nmid\xi$),
+\path{cl_all_orders_tagged_fourier_decay} yields $C_a/(1+j)^a$. Carrying the
+slope tag avoids fixing odd-step counts; Tao's Remark~1.16
+(Section~\ref{sec:prior}) anticipates joint fine-scale mixing, though the
+tagged form is ours.
+
+\paragraph{Stage 3: removing fine residues.}
+Third, we show that an ideal landing-residue model is close in $L^1$ to the
+uniform lift of a coarse marginal. At scale $x$, set
+$K=\lfloor(\log x)/20\rfloor$ and $Q=5\cdot 315^K$. Given normalized landing height $u\in(1/2,1]$ ($y=ux$) and source bounds
+$z_-<z_+$ (harmonic sum $Z$ on $(\lfloor z_-\rfloor,\lfloor z_+\rfloor]$),
+\path{idealMeasure} sums over lengths $1\le\ell\le K$ all parity words whose
+idealized backward trajectory $y\,2^i/A_i$ ($A_i$ the slope numerator of the
+last $i$ steps) stays above $x$ for $1\le i\le\ell$ and lands in $(z_-,z_+]$ at
+$i=\ell$. Each word contributes weight $2^{-\ell}/(5Z)$ times the mod-$Q$ law
+of $(A\nu+B)/2^\ell$ (\path{wordResDist}) for $\nu$ uniform over residues
+mod~$Q$ in the starting class (dividing by $2^\ell$ via its inverse mod odd
+$Q$). Theorem
+\path{stage3_fine_residue_elimination} proves that there exist $C,x_0$ such
+that for all $x\ge x_0$, all $x^\alpha\le z_-$, $2z_-\le z_+\le x^{\alpha^3}$,
+and all $1/2<u\le 1$, \path{idealMeasure} differs in
+$L^1(\mathbb{Z}/Q\mathbb{Z})$ by at most $C/(\log x)^2$ from the uniform lift
+of its marginal modulo $q_*=3^{e_3(J)}5^{e_5(J)}7^{e_7(J)}$ (\path{stageQStar},
+$J=\lfloor(\log x)/10^9\rfloor$). By \path{param_qstar_le_rpow},
+$q_*\le x^{1/10^7}$ for all $x\ge 1$. Dyadic shells with $x^\alpha\le X$ and
+$2X\le x^{\alpha^3}$ meet these hypotheses, as do peeled wide windows
+$W(x^\alpha),W(x^{\alpha^2})$ once their least integer is removed
+(\path{wideWin_peeled_params}).
+
+The elimination proceeds in two steps. First, the proof drops late barrier
+tests beyond $h_0=O(\log\log x)$ at cost $O((\log x)^{-3})$ per length
+(\path{rev_late_barrier_tail}) and discards words with
+$v_p(A)>e_p(\ell)=\lceil(m_p+1/1000)\ell\rceil$, where the stationary per-step
+valuation means are $m_3=\val{m3}$, $m_5=\val{m5}$, and $m_7=\val{m7}$
+(\path{edgeMean_vp_eq}). Lengths $\ell\le(\log x)/10000$ carry zero mass. On
+retained words, $5A$ divides
+$Q_\ell=5\cdot 3^{e_3(\ell)}5^{e_5(\ell)}7^{e_7(\ell)}$ (\path{stageQn}),
+yielding a zero-cost reduction to $Q_\ell$
+(\path{retainedAgeMeasure_eq_uniformLift_stageQn}). Second, a bounded number of
+modulus cuts lowers $Q_\ell$ to $q_*$. At each cut of length
+$k=\lceil\log_2 q\rceil$ (with $k\ge 224000$ and $k\ge h_0$ for large $x$),
+discarding newest blocks with $v_p(D)>(m_p+1/2000)k$ or $B/2^k>k^{30}$ costs at
+most $15300/k^3+9e^{-ck}$ in $L^1$ (\path{single_cut_trunc_bound}): a Chernoff
+tilt on the $5$-state chain gives the exponential $v_p$-tail $9e^{-ck}$ for
+$p\in\{3,5,7\}$, while Markov's inequality on Stage~1's fractional moment over
+reverse suffixes bounds $\mathbb{P}(B/2^k>k^{30})$ by $15300/k^3$. On retained
+blocks, any discarded frequency $\xi\bmod q$ retains a surplus $p$-adic
+valuation ($p\in\{3,5,7\}$) exceeding the cap $v_p(D)\le(m_p+1/2000)k$ by at
+least $\lfloor k/2000\rfloor$, forcing the induced primitive conductor on the
+older prefix to satisfy $5q'\ge 3^{\lfloor k/2000\rfloor}$
+(\path{discarded_freq_conductor_lb}), while the remaining constraints form a
+bounded tag for Stage~2. Because a $k$-step block is uniquely determined by
+$(s,D,B)$ (\path{wordAff_unique_of_s_A_B}) and $q\le 2^k<2q$, at most
+$2k^{30}+1$ retained blocks share $(s,D)$ and $B\bmod q$. Parseval per tag and
+Cauchy--Schwarz over tags then close each cut (\path{tag_parseval_bound}).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/orbit_descent_profiles.png}
+  \caption{Empirical descent profiles on $1\le n\le 10^5$ (illustrative finite
+    census; supports no theorem). Left: fraction of starts still above $20$
+    after $k$ shortcut steps under $\Tc$ (median \val{cl_p50}, 90th percentile
+    \val{cl_p90}, 99th percentile \val{cl_p99}, maximum \val{cl_max}) and $\Td$
+    (median \val{dc_p50}, 90th percentile \val{dc_p90}, 99th percentile
+    \val{dc_p99}, maximum \val{dc_max}). Right: starts in $1\le n\le N$
+    reaching the fixed point $1$ under $\Td$ across $N=10^2,10^3,10^4,10^5$
+    (\val{b1_e2}, \val{b1_e3}, \val{b1_e4}, \val{b1_e5} starts; the remaining
+    \val{b5_e2}, \val{b5_e3}, \val{b5_e4}, \val{b5_e5} enter the $5$-cycle).}
+  \label{fig:profiles}
+\end{figure*}
+
+\paragraph{Stage 4: shell-to-window comparison and moving-origin ladder.}
+Fourth, we compare narrow dyadic shells against wide windows and telescope
+scales down to $Y$. Call $(a,b]$ \emph{long} if $2a\le b$ and
+$\log(b/a)\ge(\log x)/20000$. Freezing the newest $R=\lfloor(\log x)/10^5\rfloor$
+reverse edges absorbs $q_*$ into their slope so the mod-$q_*$ residue depends
+only on that suffix; dropping late barrier tests leaves the older prefix's
+expected occupation of the log-slope band $(\log(z_-/y),\log(z_+/y)]$. For a
+long window, ergodic mixing and slope concentration stabilize this occupation
+to a common reverse-barrier measure modulo $q_*$ up to $O((\log x)^{-1/3})$;
+for a dyadic shell, a strong-Markov first-hit decomposition with Stage~1's
+reversed fractional moment bounds the narrow-band occupation uniformly by
+$32460$ times the long-window density. Lifting from $q_*$ to $Q$ via Stage~3
+gives both model bounds: the excess of $(X,2X]$ over $32460$ times any long
+window has mass $\le C(\log x)^{-1/3}$ (\path{ideal_narrow_to_wide_l1}), and
+two long windows differ in $L^1$ by $\le C(\log x)^{-1/3}$
+(\path{ideal_wide_to_wide_l1}). Passing to integer first passages via
+$n=(2^k y-B)/A$ gives $1/n=(1+O(K/x))A/(2^k y)$
+(\path{inverse_affine_interval_and_weight}); ideal-versus-exact disagreements
+occur within $K$ of at most $36K^4$ boundary points, costing at most
+$1200K^6/(xZ)$ in $1/y$-weighted $L^1$ (\path{exact_to_ideal_tv_bound}).
+Applying Markov's inequality on Stage~1's $11/100$-moment (averaged via the
+parity bijection mod $5\cdot 2^K$) to starts with $T^K(n)>x$ bounds non-hitting
+starts within $K$ steps, yielding four first-passage theorems (for a constant
+$C$ and all large $x$):
+\begin{itemize}
+\item \path{cemetery_tail_within_K}: for integers $x^\alpha\le a$ and
+  $2a\le b\le x^{\alpha^3}$, the harmonic probability on $(a,b]$ of not
+  reaching $\lfloor x\rfloor$ within $K$ steps is $\le C x^{-1/10000}$.
+\item \path{narrow_to_wide_first_passage_comparison}: for $x^\alpha\le X$,
+  $2X\le x^{\alpha^3}$, and any $B\subseteq\NN$, the harmonic probability on
+  $(X,2X]$ that $P_{\lfloor x\rfloor}(n)$ is defined and lies in $B$ is at most
+  $C$ times the same probability on $W(x^\alpha)$ plus $C(\log x)^{-1/3}$
+  (one-sided domination rather than exact total-variation equality).
+\item \path{wide_to_wide_first_passage_tv}: the laws of $P_{\lfloor x\rfloor}$
+  on $W(x^\alpha)$ and $W(x^{\alpha^2})$ (including ``undefined'') differ in
+  total variation by $\le C(\log x)^{-1/3}$.
+\item \path{dyadic_shell_nonreaching_bound}: there exist $C,Y_0$ such that for
+  every $Y\ge Y_0$ and integer $X\ge X_0(Y)$, the harmonic probability on
+  $(X,2X]$ of not reaching $\lceil Y^\alpha\rceil$ is at most
+  $C\bigl((\log Y)^{-1/3}+(\log X)^{-1/3}\bigr)$.
+\end{itemize}
+To deduce the fourth bullet, note that the window comparisons alone do not rule
+out undefined first passages; the cemetery tail anchors the base rung. Compose
+first passages ($P_a(P_b(n))=P_a(n)$ for $a\le b$,
+\texttt{firstPassage\_\allowbreak comp\_\allowbreak le}) along a moving-origin
+ladder: given $x=X^{1/\alpha}$, choose $Y_X\in[Y,Y^\alpha)$ with
+$x=Y_X^{\alpha^j}$. Peeling the least integer of $W(Y_X^\alpha)$ (cost
+$\le 2(\log Y_X)^{-1/3}$) and telescoping adjacent wide windows from rung
+$Y_X^{\alpha^i}$ to the next adds at most $C(\log Y_X)^{-1/3}\alpha^{-i/3}$ per
+rung; since $\alpha>1$, this geometric series sums to $O((\log Y)^{-1/3})$,
+bounding the harmonic probability on $W(x^\alpha)$ of not reaching
+$\lfloor Y_X\rfloor$ by $C(\log Y)^{-1/3}$ uniformly in $x\ge Y$
+(\texttt{moving\_\allowbreak origin\_\allowbreak ladder\_\allowbreak wide\_\allowbreak bound}). On $(X,2X]$, a start not reaching $\lceil Y^\alpha\rceil$ either
+never reaches $\lfloor x\rfloor$ (controlled by the cemetery tail) or has first
+passage $y\in B=\{y:y\text{ does not reach }\lceil Y^\alpha\rceil\}$; since
+$\lfloor Y_X\rfloor\le\lceil Y^\alpha\rceil$, failing to reach
+$\lceil Y^\alpha\rceil$ implies failing to reach $\lfloor Y_X\rfloor$, so the
+shell-to-window comparison on $B$ combined with the ladder bound on
+$W(x^\alpha)$ yields
+\texttt{dyadic\_\allowbreak shell\_\allowbreak nonreaching\_\allowbreak bound}.
+
+\paragraph{Conclusion.}
+On $(X,2X]$, harmonic weights $1/n$ vary by at most a factor $2$, so natural
+proportion is at most twice harmonic probability. Covering $\{2,\dots,N\}$ by
+the $\lceil\log_2 N\rceil$ shells $(X_j,2X_j]$ with
+$X_j=\lceil N/2^{j+1}\rceil$ (total size $<N+\lceil\log_2 N\rceil$) gives
+\texttt{natural\_\allowbreak density\_\allowbreak zero\_\allowbreak of\_\allowbreak dyadic\_\allowbreak harmonic\_\allowbreak vanishing}: vanishing harmonic
+probability on far shells implies natural density zero. For any
+$f(n)\to+\infty$ and $\varepsilon>0$, choose $Y$ with $C(\log Y)^{-1/3}$ small.
+All sufficiently large $n$ satisfy $f(n)\ge\lceil Y^\alpha\rceil$, so
+exceptional starts fail to reach $\lceil Y^\alpha\rceil$ and have vanishing
+natural density (\texttt{decimal\_\allowbreak ouroboros\_\allowbreak exceptional\_\allowbreak natural\_\allowbreak density\_\allowbreak zero}),
+proving Theorem~\ref{thm:decimal}. The Collatz library concludes analogously
+via \texttt{classical\_\allowbreak collatz\_\allowbreak natural\_\allowbreak density\_\allowbreak one} and attainment of the orbit
+minimum, proving Theorem~\ref{thm:collatz}.
+
+\section{Computational Verification}\label{sec:computation}
+
+\paragraph{Lean build and axiom receipt.}
+Both libraries build under Lean~\texttt{4.35.0} / Mathlib~\texttt{v4.35.0} with
+zero \path{native_decide} and zero \lean{sorry} outside frozen specification
+files. \path{Verify.lean} checks \val{lean_decls} declarations
+(\val{lean_decls_head} in \path{NaturalDensityOne}, \val{lean_decls_dec} in
+\path{OuroborosNaturalDensity}, \val{lean_decls_cl} in
+\path{ClassicalNaturalDensity}) across \val{lean_files} files (\val{lean_lines}
+lines), with the \val{lean_decls_cl_verify} classical declarations also
+re-checked in \path{ClassicalNaturalDensity/Verify.lean} alongside
+\val{sanity_theorems} theorems in \path{Sanity.lean}, using only \path{propext},
+\path{Classical.choice}, and \path{Quot.sound}. An author-run Linux replay
+(\lean{leanchecker --fresh} on \texttt{ClassicalNaturalDensity},
+\texttt{OuroborosNaturalDensity}, \path{Solution}, and
+\lean{leanchecker-paranoid --fresh} on \path{Solution}) exited $0$ on all four
+targets (\path{leanchecker-receipt.json}; advisory \texttt{lean4lean} exited
+non-zero on a Lean~\texttt{4.35.0} \texttt{.olean} header mismatch). It is
+bound to base hash \path{b637bdb7...}, separated from current \path{receipt.json}
+only by a comment-only edit to \path{OuroborosNaturalDensity/Verify.lean}.
+Per-file SHA-256 digests cover the \val{ond_source_files}
+\path{OuroborosNaturalDensity} files; \path{ClassicalNaturalDensity} is bound
+by its \path{axioms.out} digest and \texttt{leanchecker --fresh}.
+
+\paragraph{Hermetic exact replay.}
+The script \texttt{compute.py} runs in exact integer and rational arithmetic
+(zero floats), verifying all orbit examples,
+$(2+\sqrt{3})/4\le(\val{cl_lambda_num}/1000)^2$, $\pi$, $(m_3,m_5,m_7)$, the
+shell cover for $2\le N\le\val{shell_horizon}$, the Siegel--O'Dwyer arithmetic,
+the axiom receipt SHA-256, and Figure~\ref{fig:profiles} (all $1\le n\le 10^5$
+dip to $\le 20$ within \val{cl_max} steps under $\Tc$ and \val{dc_max} under
+$\Td$; \val{b1_e5} reach $1$ and \val{b5_e5} enter the $5$-cycle). The earlier
+draft~\cite{hughes2026ouroboros} reports an external sweep through $10^{15}$,
+not relied on here. Section~\ref{sec:trust-boundary} uses committed-receipt
+mode (no inline or third-party replay) and lists the four theorems without
+prior-work context (no Collatz priority claimed).
+
+\tbFullTrustBoundarySection
+
+\section{Prior Work and Open Questions}\label{sec:prior}
+
+\paragraph{Logarithmic density and power thresholds.}
+We cite theorem and remark numbers of Tao~\cite{tao2022} from
+\path{arXiv:1909.03562v7} (read in full; journal metadata
+\emph{Forum Math.\ Pi} 10 (2022), e12, verified via Crossref). Theorem~1.3
+of~\cite{tao2022} gives logarithmic density one for
+$\mathrm{Col}_{\min}(N)<f(N)$; strict and non-strict inequalities are
+equivalent as $f\to+\infty$ varies. Remark~1.4 raises the natural-density
+upgrade, and Remark~1.16 notes that ``it seems necessary to strengthen
+Proposition~1.14 by establishing a suitable fine scale mixing property of the
+entire random affine map $\mathrm{Aff}_{\mathbf{Geom}(2)^n}$, as opposed to
+just the offset $F_n(\mathbf{Geom}(2)^n)$''.
+
+Extending the classical $f(n)=n$ natural-density theorems of Terras (1976) and
+Everett (1977) (cited in~\cite{tao2022}), Korec~\cite{korec1994} (read in full
+from DML-CZ) proves in Theorem~1 that for $\Tc$ and every
+$c>\log_4 3=\log_2\sqrt{3}\approx 0.79248$, the set
+$\{y\in\NN:\exists\,n,\,\Tc^{\,n}(y)<y^c\}$ has natural density one. His proof
+uses Terras periodicity modulo $2^m$ (Lemma~1) and the central limit theorem
+(Lemma~2). Gon\c{c}alves, Greenfeld, and Madrid~\cite{ggm2022} prove
+logarithmic density one (Theorem~1.3) for single-multiplier maps of
+Definition~1.2 ($p,q\ge 2$, $\gcd(p,q)=1$, $q<p^{p/(p-1)}$, $qj+r(j)\ge 1$ and
+divisible by $p$ for $1\le j<p$). They remark that natural density ``seems a
+very hard task and still is out of reach'' (Section~1.3), and prove natural
+density one for power thresholds $N^{\gamma+c}$
+($\gamma=\frac{p-1}{p}\log_p q$, $r(j)\ge 0$; Theorem~1.8), generalizing Korec.
+Inselmann~\cite{inselmann2024} proves (Theorem~1.1, Corollary~1.4, and
+polynomial-decay versions Theorem~2.18 and Corollary~3.2) that for every
+$\varepsilon>0$, $\Tc^{\lfloor\log_2 m/(1-\log_2\sqrt{3})\rfloor}(m)\le m^\varepsilon$
+for almost all $m$ in natural density. In Section~1.3 he remarks that his
+methods seem unlikely to yield arbitrary diverging thresholds.
+
+None of~\cite{ggm2022}, \cite{siegel2026}, \cite{parzy2026},
+\cite{petojevic2026}, or~\cite{campari2026} covers the decimal map $\Fd$.
+In~\cite{ggm2022} and~\cite{petojevic2026}, every non-multiple of the divisor
+shares one multiplier, whereas $\Fd$ uses $1,3,5,7,9$ by last digit.
+Parzy~\cite{parzy2026} (Theorem~1.2) and Campari~\cite{campari2026} require
+coprime multipliers ($\gcd(a_u,d)=1$), which fails for $\Td$ at $d(n)=5$ modulo
+$10$. Siegel and O'Dwyer~\cite{siegel2026} prove logarithmic density one
+(Theorem~5 / Theorem~67; never natural density) for proper integral
+$\Lambda$-Hydra maps under $(p-1)^2\rho_H^d<1$; for $\Td$ at $p=10,d=1$
+(multipliers $1/2$ on even digits and $1/2,3/2,5/2,7/2,9/2$ on odd digits),
+$\rho_H=\val{rho_h}$ and $\val{siegel_factor}\cdot\val{rho_h}>1$, so their
+Dimension Constraint fails. Classical generalized-Collatz Markov frameworks
+(Matthews--Watts 1984, Leigh 1986, Kohl's RCWA) study stochastic drift rather
+than arbitrary-threshold natural density for non-coprime maps.
+
+\paragraph{Natural density for the Collatz map.}
+Allikvere~\cite{allikvere2026} (Zenodo v2, 22~July 2026) states natural density
+one for Collatz as Theorem~1.2 (plus Theorem~1.3 and Corollary~1.4, stopping
+clock $<12\ln N$), invoking an effective irrationality measure ($\mu=8.616$)
+for $\log_2 3$. Our proof avoids any irrationality measure via tagged Fourier
+decay, harmonic-weighted wide windows, and one-sided shell-to-window
+domination; readers surprised by this should scrutinize Stage~4 first.
+
+Numerous further 2026 preprints and Lean repositories claim natural density one
+for the Collatz map (none reports human refereeing; we did not verify any
+proof). Nashida~\cite{nashida2026} (Zenodo r5, 27~September 2026) states
+Theorem~1.1 and Corollary~1.3(ii) for the single-multiplier GGM family
+$C_{p,q,r}$ in Lean with explicit hypothesis \path{MatveevHyp} ($10^9$); in a
+separate barrier preprint~\cite{nashida2026barrier} (Zenodo r8, 27~September
+2026), Corollary~1.2(ii) and Lean theorem \path{Collatz.nd_density_one} report
+zero external hypotheses and \texttt{leanchecker --fresh} replay.
+Leen~\cite{leen2026} (Zenodo v2, 9~October 2026) states a natural-density
+minimum law $p_r$ with tail decay $C(\log R)^{-c}$. Parzy~\cite{parzy2026}
+(Part~XI, 22~November 2026) states Corollary~5.1 for Collatz within
+coprime-multiplier RCWA systems. Petojevi\'c and Tamura~\cite{petojevic2026}
+(\path{arXiv:2611.39424v1}, 29~November 2026; Corollary~12.27) deduce natural
+density one via coalescence and Tao's theorem for single-multiplier maps;
+ResearchGate also lists an access-gated preprint by the same authors
+(\path{doi:10.13140/RG.2.2.34861.04325/1}, HTTP~403, unread in full; its
+search snippet mentions $\mathbb{R}\times\mathbb{Z}_3$, so variable-multiplier
+coverage is unconfirmed).
+Chuhadar~\cite{chuhadar2026} (Zenodo v2.0.0, 7~December 2026) reports a
+zero-Mathlib Lean~4 formalization avoiding linear forms in logarithms, and
+Pang~\cite{pang2026} (Zenodo v1.1.0, 9~December 2026) reports a Lean~4
+formalization of Tao's Remark~1.16 upgrade. Four web-hosted 2026 records
+without DOIs also state the Collatz case: L.~Mazur (ProofAtlas v2, July 2026,
+\path{proofatlas.ai/papers/natural-density-log-time-collatz}, with Lean-checked
+claim chain), H.~Al-Jammas, A.~Kolpakov, and Y.~D.~Luo (\path{hal-05716421},
+August 2026, API abstract only), \path{fourier_wren} (rStation Papers~6 and~7,
+October 2026; Paper~6 uses renewal theory needing only irrationality of
+$\log_2 3$), and \path{moreisee} (\path{github.com/moreisee/collatz-conjecture-lean},
+November 2026). Separately, Shaik~\cite{shaik2026} (Zenodo v4.0.2, 4~October
+2026; \path{PALOMAR-2026-08-26-000005}) formalizes natural density one for the
+larger threshold $(\log n)^{A_{\mathrm{FP}}}U(n)$ ($A_{\mathrm{FP}}\approx
+9.9911$, time $c^*\log n$, $c^*\approx 6.9521$), explicitly disclaiming
+arbitrary diverging thresholds. None of these works covers $\Td$ or $\Fd$.
+
+\paragraph{Rates and specification scope.}
+Section~\ref{sec:intro} and \path{Challenge.lean} state qualitative limits only;
+no convergence rate is proved here. Internally,
+\path{dyadic_shell_nonreaching_bound} proves a harmonic shell bound
+$C((\log Y)^{-1/3}+(\log X)^{-1/3})$ for $\Td$, and a proof step inside
+\path{cl_natural_density_of_wide_narrow_comparison} bounds Collatz harmonic
+shell weight using $(\log Y)^{-1/3}$, $(\log X)^{-1/3}$, and $Y^{-c}$ terms.
+Exporting standalone rate theorems into \path{Challenge.lean} is deferred
+specification hardening. Quantitative bounds elsewhere (Tao Theorem~3.1,
+Allikvere Theorem~1.3 and Corollary~1.4, Nashida Theorem~1.1 under
+\path{MatveevHyp}, Shaik Corollary~1.2) were not checked here.
+
+\paragraph{Search coverage.}
+Of the \val{bib_total} bibliography entries, \val{bib_full} were read from
+primary open-access PDFs or LaTeX sources (including Korec~\cite{korec1994} via
+DML-CZ and Petojevi\'c--Tamura~\cite{petojevic2026} via arXiv), and
+\val{bib_unread} (\cite{campari2026,pang2026}) were verified from DataCite and
+Zenodo records without citing theorem numbers. Our logged December~2026 search
+covered arXiv, Google Scholar, CORE, zbMATH Open, DataCite/Zenodo, Crossref,
+HAL, GitHub, rStation, OEIS, Hexagon, and Stack Exchange, omitting MathSciNet,
+paywalled journals, books, ResearchGate/SSRN (HTTP~403), and rate-limited
+OpenAlex/Semantic Scholar queries. No earlier statement of
+Theorem~\ref{thm:decimal} appeared in the searches logged.
+
+\paragraph{Open questions.}
+Four directions remain open. One is to decide whether a single constant bound
+$C$ holds for almost all $n$ under $\Tc$ or $\Td$ (Remark~\ref{rem:scope}). A
+related direction is to establish sharper quantitative exceptional-set decay
+(such as power savings or uniform stopping-time clocks) without linear forms in
+logarithms, beyond the $(\log Y)^{-1/3}+(\log X)^{-1/3}$ shell bound already
+proved inside the libraries. For the decimal map, it remains open whether $\Td$
+has any positive cycle besides $\{1\}$ and
+$\{5,\val{cyc5_1},\val{cyc5_2},\val{cyc5_3}\}$ or any unbounded orbit
+(Conjecture~2 of~\cite{hughes2026ouroboros}). Finally, both the Lean
+specification and the proof architecture still require human mathematical
+refereeing.
+
+\section{Data Availability, Reproducibility, and Use of AI}\label{sec:data}
+
+The verification archive (the two Lean~4 libraries, frozen specification
+\texttt{Challenge.lean} / \texttt{Spec.lean}, sanity suite, axiom receipt,
+manuscript sources, \texttt{compute.py}, figure scripts, checked-reference
+log, trust-boundary manifests, and Companion Verification Dossier) is
+packaged for the companion page
+\url{https://mathdiscoveries.org/results/ouroboros-natural-density}.
+
+The four headline statements are frozen in a Mathlib-only specification file
+and matched as kernel terms against the proved theorems. Automated checks
+(\path{OuroborosNaturalDensity/fidelity.json}) audited statement fidelity
+against Section~\ref{sec:intro}, alongside automated manuscript checks.
+External pipeline replay
+(\texttt{leanchecker --fresh} and \texttt{leanchecker-paranoid --fresh} on
+Lean~\texttt{v4.35.0}) is archived in \texttt{leanchecker-receipt.json};
+Section~\ref{sec:trust-boundary} displays committed-receipt mode because
+manuscript generation does not re-run \texttt{leanchecker} inline and no
+third-party replay is recorded.
+
+This work was generated and checked by AI systems, under author problem
+framing, verification standards, and audit review. No human mathematician has
+yet refereed the proof.
+
+\datesbox{December 2026}{December 10, 2026}
+
+\begin{thebibliography}{99}
+\bibitem{allikvere2026}
+  Allikvere, J. Almost all Collatz orbits attain almost bounded values in
+  natural density. Zenodo v2, Jul.\ 2026.
+  \path{doi:10.5281/zenodo.21499244}; read.
+\bibitem{campari2026}
+  Campari, M. Exact ascent densities and primitive cycles for generalized
+  Collatz maps. Zenodo, Dec.\ 2026.
+  \path{doi:10.5281/zenodo.24877789}; metadata only.
+\bibitem{chuhadar2026}
+  Chuhadar, B. Uniform Short-Interval Contraction, Sharp Ballot Sparsity, and
+  Quasi-Polynomial Natural-Density Decay for Collatz Orbits in Lean 4. Zenodo
+  v2.0.0, Dec.\ 2026. \path{doi:10.5281/zenodo.24915806}; read.
+\bibitem{ggm2022}
+  Gon\c{c}alves, F.; Greenfeld, R.; Madrid, J. Generalized Collatz maps with
+  almost bounded orbits. \path{arXiv:2111.06170v2}, 2022; read.
+\bibitem{hughes2026ouroboros}
+  Tyler B.\ Hughes. The Ouroboros conjecture: competing attractors in base 10
+  among last-digit Collatz maps. Working draft, mathdiscoveries.org, Nov.\ 24,
+  2026. \url{https://mathdiscoveries.org/results/the-ouroboros-conjecture};
+  read.
+\bibitem{inselmann2024}
+  Inselmann, M. An approximation of the Collatz map and a lower bound for the
+  average total stopping time. \path{arXiv:2402.03276v3}, 2024; read.
+\bibitem{korec1994}
+  Korec, I. A density estimate for the $3x+1$ problem. \emph{Math.\ Slovaca}
+  \textbf{1994}, \emph{44}~(1), 85--89. \path{http://dml.cz/dmlcz/133225};
+  read.
+\bibitem{lean4}
+  de Moura, L.; Ullrich, S. The Lean 4 theorem prover and programming language.
+  In \emph{CADE 28}; LNCS 12699, 2021; pp 625--635.
+  \path{doi:10.1007/978-3-030-79876-5_37}; read.
+\bibitem{leen2026}
+  Leen, D. Brownian motion in Collatz orbits. Zenodo v2, Oct.\ 2026.
+  \path{doi:10.5281/zenodo.23269488}; read.
+\bibitem{mathlib2020}
+  The mathlib Community. The Lean mathematical library. In \emph{Proc.\ CPP
+  2020}; ACM, 2020; pp 367--381. \path{doi:10.1145/3372885.3373824}; read as
+  \path{arXiv:1910.09336v2}.
+\bibitem{nashida2026}
+  Nashida, H. A power saving in natural density for generalized Collatz maps.
+  Zenodo r5, Sep.\ 2026. \path{doi:10.5281/zenodo.22986678}; read.
+\bibitem{nashida2026barrier}
+  Nashida, H. A power-saving bound, uniform in the endpoint, for Collatz orbits
+  that stay above a fixed barrier. Zenodo r8, Sep.\ 2026.
+  \path{doi:10.5281/zenodo.22986671}; read.
+\bibitem{pang2026}
+  Pang, I. Unconditional Critical-Lp and Critical-L2 Sub-Polynomial
+  Natural-Density-One Upgrades of Tao (2022) Remark 1.16 via Twisted 3-Adic
+  Fourier Decay: A Self-Contained Lean 4 Formalisation. Zenodo v1.1.0, Dec.\
+  2026. \path{doi:10.5281/zenodo.25018129}; metadata only.
+\bibitem{parzy2026}
+  Parzy, B. From Logarithmic to Natural Density in Generalized [ax+b] RCWA
+  Systems via Hybrid Kronecker-Lasota-Yorke Transfer Operators and Fractional
+  Legendre Potentials. Zenodo Part XI, Nov.\ 2026.
+  \path{doi:10.5281/zenodo.24449651}; read.
+\bibitem{petojevic2026}
+  Petojevi\'c, A.; Tamura, S. Coalescence of orbits, natural density of
+  invariant sets and primes for Collatz-type maps. \path{arXiv:2611.39424v1},
+  Nov.\ 2026; read.
+\bibitem{shaik2026}
+  Shaik, I. A. Polylogarithmic descent for almost all Collatz orbits in natural
+  density. Zenodo v4.0.2, Oct.\ 2026. \path{doi:10.5281/zenodo.23132901}; read.
+\bibitem{siegel2026}
+  Siegel, M.; O'Dwyer, R. Almost-boundedness of Collatz-type maps on number
+  rings via Archimedean methods. \path{arXiv:2609.33018v1}, 2026; read.
+\bibitem{tao2022}
+  Tao, T. Almost all orbits of the Collatz map attain almost bounded values.
+  \emph{Forum Math.\ Pi} \textbf{2022}, \emph{10}, e12.
+  \path{doi:10.1017/fmp.2022.8}; read as \path{arXiv:1909.03562v7}.
+\end{thebibliography}
+
+\end{document}

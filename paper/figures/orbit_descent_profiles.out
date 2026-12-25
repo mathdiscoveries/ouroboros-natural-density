@@ -1,0 +1,8 @@
+orbit_descent_profiles.png 7.100 in x 2.350 in at 300 DPI
+minimum label size 8.0 pt at print scale
+Collatz shortcut <= 20 on 1..100000: median 57, p90 108, p99 147, max 209
+decimal shortcut <= 20 on 1..100000: median 61, p90 198, p99 435, max 1443
+decimal basin N=100: fixed point 1 = 10, 5-cycle = 90
+decimal basin N=1000: fixed point 1 = 38, 5-cycle = 962
+decimal basin N=10000: fixed point 1 = 118, 5-cycle = 9882
+decimal basin N=100000: fixed point 1 = 345, 5-cycle = 99655
