@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """Hermetic exact computation script for ouroboros-natural-density.
 
-Computes every numerical count, orbit example, rational constant, finite census,
-bibliography read-depth count, and Lean source/axiom census from first principles
-using integers and exact Fractions (zero floats), and emits all values via
-ouropen_emit.Emitter.
+Computes the values that numbers.json lists (counts, orbit examples, stationary
+and valuation constants, the finite census, the bibliography read-depth counts,
+and the Lean source/axiom census) from first principles using integers and
+exact Fractions (zero floats), and emits them via ouropen_emit.Emitter.
+Some printed constants are not computed here, for example 996423/1000000,
+11/100 and 10001/10000. claims.toml binds these to the Lean code (11/100 is the exponent in
+the definition fwdFractionalMoment, 996423/1000000 the rate in
+forward_fractional_moment_le, 10001/10000 is stageAlpha). Other constants that
+the Lean code also states, such as the valuation means 4/15, 1/6 and 1/30, are
+computed here (m3, m5, m7).
 """
 
 # Standard Library
@@ -32,7 +38,7 @@ def resolve_lean_dir(cli_lean: str | None = None) -> Path:
         candidates.append(HERE / 'lean')
         candidates.append(HERE.parent / 'lean')
         if len(HERE.parents) >= 3:
-            # Unpacked reader checker.zip layout: lean/ sits at archive root beside papers/<slug>/draft3/
+            # Unpacked reader checker.zip layout: lean/ sits at archive root beside papers/<slug>/draft4/
             candidates.append(HERE.parents[2] / 'lean')
             candidates.append(
                 HERE.parents[2]
@@ -315,23 +321,25 @@ def main(argv: list[str] | None = None) -> int:
     sanity_count = len(re.findall(r'^\s*(?:theorem|example)\b', sanity_text, re.M))
 
     # Mandatory fail-closed leanchecker external replay verification.
-    # The recorded run of the Lean checker, copied from our record of it.
-    lc_receipt = {'status': 'PASS',
-     'checker': 'leanchecker --fresh',
-     'toolchain': 'leanprover/lean4:v4.35.0',
-     'sources_sha256': 'b637bdb7cdba517420bdc0c422f0a49c7f86565a7ca8d111b9f2b674b5768a0a',
-     'classical_axioms_sha256': 'f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945',
-     'checks': {'leanchecker:ClassicalNaturalDensity': {'returncode': 0,
-                                                        'wall_seconds': 555.281},
-                'leanchecker:OuroborosNaturalDensity': {'returncode': 0,
-                                                        'wall_seconds': 578.615},
-                'leanchecker:Solution': {'returncode': 0,
-                                         'wall_seconds': 560.066},
-                'leanchecker-paranoid:Solution': {'returncode': 0,
-                                                  'wall_seconds': 732.359},
-                'lean4lean:Solution': {'returncode': 1,
-                                       'wall_seconds': 4.083}},
-     'checked_at_utc': '2026-12-10T19:35:32Z'}
+    target_lc = target / 'leanchecker-receipt.json'
+    local_lc = HERE / 'local-replay.json'
+    if target_lc.is_file() and local_lc.is_file():
+        target_lc_sha = hashlib.sha256(target_lc.read_bytes()).hexdigest()
+        local_lc_sha = hashlib.sha256(local_lc.read_bytes()).hexdigest()
+        if target_lc_sha != local_lc_sha:
+            raise AssertionError(
+                'leanchecker-receipt.json differs between Lean directory and paper copy'
+            )
+        lc_path = target_lc
+    elif target_lc.is_file():
+        lc_path = target_lc
+    elif local_lc.is_file():
+        lc_path = local_lc
+    else:
+        raise FileNotFoundError(
+            f'Missing mandatory leanchecker-receipt.json; tried {target_lc}, {local_lc}'
+        )
+    lc_receipt = json.loads(lc_path.read_text(encoding='utf-8'))
     lc_checks = lc_receipt.get('checks', {})
     lc_src = lc_receipt.get('sources_sha256')
     cert_from = receipt.get('comment_only_certified_from')
@@ -346,9 +354,7 @@ def main(argv: list[str] | None = None) -> int:
         else []
     )
     lc_src_ok = bool(lc_src) and (
-        # Typed in: the checksum of the sources of our own build.
-        lc_src == 'b637bdb7cdba517420bdc0c422f0a49c7f86565a7ca8d111b9f2b674b5768a0a'
-        or lc_src in accepted_chain
+        lc_src == receipt.get('sources_sha256') or lc_src in accepted_chain
     )
     # Reader checker.zip exports (tools/sync_papers.py) redact internal build-history
     # metadata (`comment_only_certified_from`), omit internal spec files from `per_file_sha256`
@@ -509,17 +515,15 @@ def main(argv: list[str] | None = None) -> int:
     for exp, scale in ((2, 10 ** 2), (3, 10 ** 3), (4, 10 ** 4), (5, 10 ** 5)):
         c1, c5 = basins[scale]
         e.emit(f'b1_e{exp}', c1, note=f'T_d starts in 1..10^{exp} reaching fixed point 1')
-        e.emit(f'b5_e{exp}', c5, note=f'T_d starts in 1..10^{exp} entering 5-cycle')
+        e.emit(f'b5_e{exp}', c5, note=f'T_d starts in 1..10^{exp} entering the four-cycle through 5')
 
-    # 11. Bibliography read-depth census from references-checked.md
-    ref_rows = [
-        line for line in (HERE / 'references-checked.md').read_text(encoding='utf-8').splitlines()
-        if line.startswith('| `')
-    ]
-    n_bib = len(ref_rows)
-    n_full = sum('full text (read ' in r for r in ref_rows)
+    # 11. Count the entries in each reading category.
+    path = HERE / 'bibliography-depths.json'
+    depths = json.loads(path.read_text(encoding='utf-8'))
+    n_bib = len(depths)
+    n_full = sum(depth == 'full text' for depth in depths.values())
     n_unread = n_bib - n_full
-    e.check('bib_counts_consistent', n_bib == 18 and n_full == 16 and n_unread == 2)
+    e.check('bib_counts_consistent', n_bib == 19 and n_full == 17 and n_unread == 2)
     e.emit('bib_total', n_bib, note='Total bibliography entries')
     e.emit('bib_full', n_full, note='Bibliography entries read directly from primary open-access texts')
     e.emit('bib_unread', n_unread, note='Bibliography entries verified from metadata records only')
