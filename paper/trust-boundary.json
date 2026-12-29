@@ -4025,7 +4025,7 @@
       "decl": "NaturalDensityOne.collatz_shortcut_natural_density_one",
       "applicability": "instantiable",
       "assumptions_plain": "One hypothesis: f tends to plus infinity along the natural numbers. It is satisfiable: two theorems of the sanity file (NaturalDensityOneSanity.diverging_function_exists, slow_diverging_function_exists) each state that a function from the natural numbers to the reals with this property exists, and their proof terms use f(n) = n and f(n) = log n (the natural logarithm) as the witnesses.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "NaturalDensityOneSanity.slow_diverging_function_exists",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -4035,7 +4035,7 @@
       "decl": "NaturalDensityOne.collatz_raw_natural_density_one",
       "applicability": "instantiable",
       "assumptions_plain": "One hypothesis: f tends to plus infinity along the natural numbers. It is satisfiable: two theorems of the sanity file (NaturalDensityOneSanity.diverging_function_exists, slow_diverging_function_exists) each state that a function from the natural numbers to the reals with this property exists, and their proof terms use f(n) = n and f(n) = log n (the natural logarithm) as the witnesses.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "NaturalDensityOneSanity.slow_diverging_function_exists",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -4045,7 +4045,7 @@
       "decl": "NaturalDensityOne.ouroboros_shortcut_natural_density_one",
       "applicability": "instantiable",
       "assumptions_plain": "One hypothesis: f tends to plus infinity along the natural numbers. It is satisfiable: two theorems of the sanity file (NaturalDensityOneSanity.diverging_function_exists, slow_diverging_function_exists) each state that a function from the natural numbers to the reals with this property exists, and their proof terms use f(n) = n and f(n) = log n (the natural logarithm) as the witnesses.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "NaturalDensityOneSanity.slow_diverging_function_exists",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
@@ -4055,7 +4055,7 @@
       "decl": "NaturalDensityOne.ouroboros_raw_natural_density_one",
       "applicability": "instantiable",
       "assumptions_plain": "One hypothesis: f tends to plus infinity along the natural numbers. It is satisfiable: two theorems of the sanity file (NaturalDensityOneSanity.diverging_function_exists, slow_diverging_function_exists) each state that a function from the natural numbers to the reals with this property exists, and their proof terms use f(n) = n and f(n) = log n (the natural logarithm) as the witnesses.",
-      "witness_status": "pending_replay",
+      "witness_status": "verified",
       "witness_decl": "NaturalDensityOneSanity.slow_diverging_function_exists",
       "carrier_status": "n/a",
       "carrier_witness_decl": ""
