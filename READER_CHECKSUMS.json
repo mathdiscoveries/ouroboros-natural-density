@@ -3,14 +3,6 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
-      "path": ".zenodo.json",
-      "source_sha256": "55a4a7e276b2a9cb9ac846976dabf36263cf24706bc990170a85ad5bc85007f7",
-      "source_lines": 118,
-      "reader_sha256": "9214f8675e022070b4bb3fca835beaf929ea0e4adbd105c5cec3c29e837836e6",
-      "reader_lines": 138,
-      "summary": "standalone reader metadata export"
-    },
-    {
       "path": "OuroborosNaturalDensity/Stage3Markov.lean",
       "source_sha256": "b21556aa393d86c0ae25c4494e55592797a55552f858fc6b8b2cd77047b20e67",
       "source_lines": 2435,
@@ -319,31 +311,31 @@
       "path": "OuroborosNaturalDensity/fidelity.json",
       "source_sha256": "a73db594e30b4b3261432fc8b1b454b79488731abc09d335b123e9aebb86bc90",
       "source_lines": 127,
-      "reader_sha256": "4463fb19041cd44615e66460f2abbbedee1d055d08e8da1a0de9c504bb868552",
+      "reader_sha256": "b9d09f921de7388ecb32d958577e6586d5cd5aab59fde20db4b02b3b49c2fef1",
       "reader_lines": 106,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "OuroborosNaturalDensity/receipt.json",
-      "source_sha256": "48f0c206f4471be9a94d9dc02998909c351646db5258f29e1b565d6b0a411578",
-      "source_lines": 4626,
-      "reader_sha256": "67ef80fe0e43cb5b03d5211fabdbbf763eedc4e28cb99346eed16865b1024773",
-      "reader_lines": 4168,
+      "source_sha256": "f07bfe66ca389b07133d04b15c879e675f88ac5e78cd9e557884fc28f7d5e0f7",
+      "source_lines": 4682,
+      "reader_sha256": "e7f563b82f32bdf49f47ddfbb6ccbbaa6ed0a81877e7fc96467cdb0b6691411c",
+      "reader_lines": 4174,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "92489c8e183971fd55988c38c91daa45998c22d1c750c84e0c2049a9d6f9d154",
+      "source_sha256": "d8e86b42f120c3890f8d4d94f28f9789696b0ee0ad468394a5fce85aba49d77a",
       "source_lines": 77,
-      "reader_sha256": "01b2d2b74157d7ec6337b3bf95fd8c28a9d1f4235985dccf60f1a0b60b86518a",
+      "reader_sha256": "f0f6b63f8ab4316172e122182bc56da25599f76c272b92ed18e6b1b71ff24609",
       "reader_lines": 79,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "c2d84955a6661356dd87bef151185a82e72ed3110dd858eeebe64bf7ad1c2d34",
+      "source_sha256": "15f881f85f438ae425e65b2e6f626b91dec991929faac01ae4fb84b544b7a66e",
       "source_lines": 391,
-      "reader_sha256": "9a9f43f615ef0e159a06c928bcbe7dd48c4395468712521552bf32503a2c85cb",
+      "reader_sha256": "567014b40b4fd5b86cecb3b1d4b6176fc631effcb58461ad3798b5a8d44f8469",
       "reader_lines": 389,
       "summary": "standalone reader metadata export"
     }

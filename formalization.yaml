@@ -39,9 +39,9 @@ sources:
     id: "https://arxiv.org/abs/1909.03562"
     type: paper
     location: "Forum Math. Pi 10 (2022), e12"
-    relationship: background
+    relationship: adapts
     author_endorsement: not-contacted
-    note: "Foundational theorem proving logarithmic-density almost-boundedness for the Collatz map (Theorem 1.3, Sec. 1 and Sec. 6; arXiv:1909.03562). Remark 1.4 notes that almost-boundedness for divergent f(n) -> infinity does not resolve the Collatz conjecture; Remark 1.16 discusses joint fine-scale mixing toward natural density."
+    note: "NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one (via ClassicalNaturalDensity.classical_collatz_natural_density_one and ClassicalNaturalDensity.classical_collatz_raw_natural_density_one) extend Tao (2022) Theorem 1.3 (Sec. 1 and Sec. 6; arXiv:1909.03562; doi:10.1017/fmp.2022.8) from logarithmic density to natural density, addressing the natural-density upgrade discussed in Remark 1.16; Remark 1.4 notes that almost-boundedness for divergent f(n) -> infinity does not resolve the Collatz conjecture."
   - title: "Generalized Collatz maps with almost bounded orbits"
     authors:
       - "F. Gonçalves"
@@ -77,9 +77,9 @@ sources:
     id: "https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf"
     type: other
     location: "ProofAtlas preprint (v2, 2026-07-21). https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf"
-    relationship: independently-proves
+    relationship: other
     author_endorsement: not-contacted
-    note: "Prior work (v2, 2026-07-21) claiming natural-density-one almost-bounded Collatz orbits for every f -> infinity in logarithmic time and reporting Lean 4 checking of the claim chain. Proof not verified here; no priority is claimed for the Collatz half of this package."
+    note: "Prior work (v2, 2026-07-21) claiming natural-density-one almost-bounded Collatz orbits for every f -> infinity in logarithmic time and reporting Lean 4 checking of the claim chain. NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one prove only the qualitative f -> infinity limit with an unbounded iterate index k and do not prove a logarithmic-time bound. Proof not verified here; no priority is claimed for the Collatz half of this package."
   - title: "Almost all Collatz orbits attain almost bounded values in natural density"
     authors:
       - "J. Allikvere"
@@ -88,7 +88,7 @@ sources:
     location: "Zenodo preprint (v2, 2026-07-22). https://doi.org/10.5281/zenodo.21499244"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (v2, 2026-07-22) stating natural density one of almost-bounded orbits for the classical Collatz map (Theorem 1.2) and a quantitative version (Theorem 1.3). Proof not verified here; no priority is claimed for the Collatz half of this package."
+    note: "Prior Zenodo preprint (v2, 2026-07-22) stating natural density one of almost-bounded orbits for the classical Collatz map (Theorem 1.2) and a quantitative version (Theorem 1.3). NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one independently prove only the qualitative natural-density-one statement (Theorem 1.2), not the quantitative Theorem 1.3. Proof not verified here; no priority is claimed for the Collatz half of this package."
   - title: "Ternary Residue Mixing and Natural Density Descent for the Collatz Map"
     authors:
       - "H. Al-Jammas"
@@ -115,9 +115,9 @@ sources:
     id: "https://doi.org/10.5281/zenodo.23269488"
     type: paper
     location: "Zenodo preprint (v2, 2026-10-09). https://doi.org/10.5281/zenodo.23269488"
-    relationship: independently-proves
+    relationship: other
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (v2, 2026-10-09) claiming a quantitative natural-density tail bound for the Collatz orbit minimum implying the f -> infinity natural-density-one statement. Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (v2, 2026-10-09) claiming a quantitative natural-density tail bound for the Collatz orbit minimum implying the f -> infinity natural-density-one statement. NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one prove only the weaker qualitative f -> infinity limit, not a quantitative tail bound. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "Natural-density almost boundedness of Collatz orbits via the renewal theorem"
     authors:
       - "fourier_wren"
@@ -133,9 +133,9 @@ sources:
     id: "https://rstation.ai/problems/collatz/papers/7"
     type: other
     location: "rStation preprint Paper 7 (v3, 2026-10-28). https://rstation.ai/problems/collatz/papers/7"
-    relationship: independently-proves
+    relationship: other
     author_endorsement: not-contacted
-    note: "Prior rStation preprint (v3, 2026-10-28, crediting Nashida 22986671) claiming a uniform tail bound on Syr_min(N) implying the f -> infinity natural-density-one Collatz statement. Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior rStation preprint (v3, 2026-10-28, crediting Nashida 22986671) claiming a uniform tail bound on Syr_min(N) implying the f -> infinity natural-density-one Collatz statement. NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one prove only the weaker qualitative f -> infinity limit, not a uniform tail bound on Syr_min(N). Proof not verified here; no priority is claimed for the Collatz half."
   - title: "From Logarithmic to Natural Density in Generalized [ax+b] RCWA Systems via Hybrid Kronecker-Lasota-Yorke Transfer Operators and Fractional Legendre Potentials"
     authors:
       - "B. Parzy"
@@ -144,16 +144,16 @@ sources:
     location: "Zenodo preprint Part XI (2026-11-22). https://doi.org/10.5281/zenodo.24449651"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (Part XI, 2026-11-22) claiming full natural density for almost-bounded orbits (Theorem 1.2) under gcd(a_u, d) = 1 and contraction on average, prod a_u < d^d (Cor. 5.1 covers compressed Collatz; the gcd hypothesis excludes the decimal last-digit map where a_u = 5). Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (Part XI, 2026-11-22) claiming full natural density for almost-bounded orbits (Theorem 1.2) under gcd(a_u, d) = 1 and contraction on average, prod a_u < d^d (Cor. 5.1 covers compressed Collatz; the gcd hypothesis excludes the decimal last-digit map where a_u = 5). NaturalDensityOne.collatz_shortcut_natural_density_one independently proves only the compressed-Collatz special case (Cor. 5.1), not Theorem 1.2 for general coprime RCWA systems. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "Polynomial Natural-Density Extinction of Exceptional Orbits in Generalized [ax+b] RCWA Systems via Weighted Kronecker-Lasota-Yorke Operators"
     authors:
       - "B. Parzy"
     id: "https://doi.org/10.5281/zenodo.24628514"
     type: paper
     location: "Zenodo preprint Part XIV (2026-11-28). https://doi.org/10.5281/zenodo.24628514"
-    relationship: independently-proves
+    relationship: other
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (Part XIV, 2026-11-28) whose Theorems 1.2-1.3 claim a stronger power-saving natural-density bound for orbits staying above a sufficiently large fixed threshold in generalized [ax+b] RCWA systems with coprime multipliers, contraction on average (prod a_u < d^d), max a_u > d and a spectral condition rho_K(s) < 1 for some K >= 1 and 0 < s < s_crit, which Theorem 1.3 claims for the 3x+1 shortcut map from a computer enumeration modulo 2^28 (implying both selected classical Collatz limits since every divergent f -> infinity eventually exceeds any fixed bound and raw orbits contain shortcut iterates; the coprime-multiplier hypothesis excludes the decimal last-digit map where gcd(5, 10) != 1). Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (Part XIV, 2026-11-28) whose Theorems 1.2-1.3 claim a stronger power-saving natural-density bound for orbits staying above a sufficiently large fixed threshold in generalized [ax+b] RCWA systems with coprime multipliers, contraction on average (prod a_u < d^d), max a_u > d and a spectral condition rho_K(s) < 1 for some K >= 1 and 0 < s < s_crit, which Theorem 1.3 claims for the 3x+1 shortcut map from a computer enumeration modulo 2^28 (implying both selected classical Collatz limits since every divergent f -> infinity eventually exceeds any fixed bound and raw orbits contain shortcut iterates; the coprime-multiplier hypothesis excludes the decimal last-digit map where gcd(5, 10) != 1). NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one prove only the weaker qualitative f -> infinity consequences, not Theorems 1.2-1.3. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "collatz-conjecture-lean"
     authors:
       - "moreisee"
@@ -197,9 +197,9 @@ sources:
     id: "https://doi.org/10.5281/zenodo.22986678"
     type: paper
     location: "Zenodo preprint r5 (2026-09-27). https://doi.org/10.5281/zenodo.22986678"
-    relationship: independently-proves
+    relationship: other
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (r5, 2026-09-27) stating Theorem 1.1 and Corollary 1.3(ii) for single-multiplier generalized Collatz maps with a Lean 4 formalization taking MatveevHyp as an explicit hypothesis; excludes the variable-multiplier decimal map. Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (r5, 2026-09-27) stating Theorem 1.1 (power saving) and Corollary 1.3(ii) for single-multiplier generalized Collatz maps with a Lean 4 formalization taking MatveevHyp as an explicit hypothesis; excludes the variable-multiplier decimal map. NaturalDensityOne.collatz_shortcut_natural_density_one and NaturalDensityOne.collatz_raw_natural_density_one prove only the qualitative classical 3x + 1 special case (unconditionally, without MatveevHyp), not Theorem 1.1's power saving or general single-multiplier maps. Proof not verified here; no priority is claimed for the Collatz half."
   - title: "Almost-Boundedness of Collatz-Type Maps on Number Rings via Archimedean Methods"
     authors:
       - "M. Siegel"
@@ -346,7 +346,7 @@ related_formalizations:
     note: "I. A. Shaik (v4.0.2, 2026-10-04; PALOMAR-2026-08-26-000005) posts a Lean 4 formalization of polylogarithmic-threshold natural density for classical Collatz."
 
 status:
-  scope: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves natural density 1 of almost-bounded orbits for the decimal last-digit Ouroboros map (T10 and F10; strengthening descent below n in The Ouroboros Conjecture doi:10.5281/zenodo.24673248, while Parzy Parts XI and XIV, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 prior-work search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled in this standalone Lean export), together with a companion Lean 4 formalization of the corresponding classical Collatz (3x + 1, shortcut and raw) natural-density-one statement (no priority claimed for Collatz). comparator.json selects 4 theorem targets and 0 definition targets against Challenge.lean (which intentionally holds 4 sorry specification placeholders); the local receipt OuroborosNaturalDensity/receipt.json checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly. Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, with underlying definitions such as T10, F10, and Tcl covered transitively; 204 matching direct queries in ClassicalNaturalDensity/Verify.lean; and 34 Sanity theorems in OuroborosNaturalDensity/Sanity.lean) use zero sorry, zero native_decide, and standard axioms only. Compiled .olean artifacts were replayed through Lean's default kernel (v4.35.0) via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without digest binding inside the log itself). Universal convergence remains open."
+  scope: "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves natural density 1 of almost-bounded orbits for the decimal last-digit Ouroboros map (T10 and F10; strengthening descent below n in The Ouroboros Conjecture doi:10.5281/zenodo.24673248, while Parzy Parts XI and XIV, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 prior-work search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled in this standalone Lean export), together with a companion Lean 4 formalization of the corresponding classical Collatz (3x + 1, shortcut and raw) natural-density-one statement (no priority claimed for Collatz). comparator.json selects 4 theorem targets and 0 definition targets against Challenge.lean (which intentionally holds 4 sorry specification placeholders); the local receipt OuroborosNaturalDensity/receipt.json checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly. Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, with underlying definitions such as T10, F10, and Tcl covered transitively; 204 matching direct queries in ClassicalNaturalDensity/Verify.lean; and 34 Sanity theorems in OuroborosNaturalDensity/Sanity.lean) use zero sorry, zero native_decide, and standard axioms only. Compiled .olean artifacts were replayed through Lean's default kernel (v4.35.0) via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes reported from a private replay log omitted from the public export, without digest binding inside the log itself; the companion paper's public replay summary at https://mathdiscoveries.org/results/ouroboros-natural-density records only local_build_replay: local_build_completed with empty checks and is not bundled in this standalone Lean export). Universal convergence remains open."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -363,7 +363,7 @@ automation:
         hardware: "cloud and local machines"
       prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while completed mechanical verification was performed via Lean 4 v4.35.0 kernel builds, explicit axiom queries, and leanchecker --fresh / leanchecker-paranoid --fresh replay (independent Palomar Comparator replay is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while completed mechanical proof checking was performed by the Lean 4 v4.35.0 kernel (lake build, OuroborosNaturalDensity/Verify.lean, ClassicalNaturalDensity/Verify.lean, OuroborosNaturalDensity/Sanity.lean) and Lean kernel replay (leanchecker --fresh and leanchecker-paranoid --fresh, logged in OuroborosNaturalDensity/leanchecker.log). Independent Palomar Comparator replay is pending submission. Recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while completed mechanical proof checking was performed by the Lean 4 v4.35.0 kernel (lake build, OuroborosNaturalDensity/Verify.lean, ClassicalNaturalDensity/Verify.lean, OuroborosNaturalDensity/Sanity.lean) and Lean kernel replay (leanchecker --fresh and leanchecker-paranoid --fresh, reported from a private replay log omitted from the public export; only a limited completion summary recording local_build_replay: local_build_completed with empty checks is published with the companion paper archive at https://mathdiscoveries.org/results/ouroboros-natural-density). Independent Palomar Comparator replay is pending submission. Recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: "None on the 4 selected theorem targets (limit statements of natural density one for almost-bounded orbits under shortcut and raw decimal Ouroboros and classical Collatz; no convergence rate is claimed, universal convergence remains open, and no priority is claimed for the classical Collatz statements)."
@@ -372,13 +372,13 @@ review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Verified via full-kernel Lean v4.35.0 cloud build (OuroborosNaturalDensity/receipt.json, status PASS, 654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, axioms_stdout_sha256 c3c49747c36b7395a3181f226a356744a8c1143192ad1152013831f5c91b207a; underlying definitions enter transitively). Solution.lean and the audited proof libraries use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally contains 4 sorry placeholders per the Palomar Comparator interface. The local receipt checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly, whereas comparator.json selects only the 4 theorem targets (0 definition targets) for the pending Palomar Comparator submission. Separately verified via ClassicalNaturalDensity/Verify.lean (204 matching direct queries, ClassicalNaturalDensity/axioms.out SHA-256 f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945), OuroborosNaturalDensity/Sanity.lean (34 theorems), and Lean v4.35.0 default-kernel .olean replay via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes logged in OuroborosNaturalDensity/leanchecker.log without source-revision or build-artifact digest binding inside the log itself). Independent Palomar Comparator replay is pending submission. An automated statement-fidelity assessment mapped the 4 formal Lean theorem statements against their informal mathematical statements, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Verified via full-kernel Lean v4.35.0 cloud build (OuroborosNaturalDensity/receipt.json, status PASS, 654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean covering 16 Main.lean + 434 OuroborosNaturalDensity + 204 ClassicalNaturalDensity theorems/lemmas, axioms_stdout_sha256 c3c49747c36b7395a3181f226a356744a8c1143192ad1152013831f5c91b207a; underlying definitions enter transitively). Solution.lean and the audited proof libraries use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally contains 4 sorry placeholders per the Palomar Comparator interface. The local receipt checked all 8 specification declarations (4 theorem types and 4 map definitions) against an internal audit-only specification module (omitted from the standalone export) rather than hashing Challenge.lean directly, whereas comparator.json selects only the 4 theorem targets (0 definition targets) for the pending Palomar Comparator submission. Separately verified via ClassicalNaturalDensity/Verify.lean (204 matching direct queries, ClassicalNaturalDensity/axioms.out SHA-256 f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945), OuroborosNaturalDensity/Sanity.lean (34 theorems), and Lean v4.35.0 default-kernel .olean replay via leanchecker --fresh on ClassicalNaturalDensity, OuroborosNaturalDensity, and Solution plus leanchecker-paranoid --fresh on Solution (commands, exit codes 0, and runtimes reported from a private replay log omitted from the public export, without source-revision or build-artifact digest binding inside the log itself; the companion paper's public replay summary at https://mathdiscoveries.org/results/ouroboros-natural-density records only local_build_replay: local_build_completed with empty checks and is not bundled in this standalone Lean export). Independent Palomar Comparator replay is pending submission. An automated statement-fidelity assessment mapped the 4 formal Lean theorem statements against their informal mathematical statements, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "NaturalDensityOne"
   theorems:
     - name: "collatz_shortcut_natural_density_one"
-      informal: "**Companion Collatz formalization (classical Collatz shortcut map, limit statement only, no convergence rate; no priority claimed, building on Tao 2022 alongside thirteen 2026 preprints/Lean repositories claiming the statement).**"
+      informal: "**Companion Collatz formalization (classical Collatz shortcut map, limit statement only, no convergence rate; no priority claimed, building on Tao 2022 alongside fourteen 2026 preprints and public Lean/software releases that claim or imply the statement — eleven claiming it directly: Mazur, Allikvere, Al-Jammas-Kolpakov-Luo, Nashida 22986671 and 22986678, fourier_wren Paper 6, Parzy Part XI, moreisee, Petojević-Tamura, Chuhadar, and Pang; and three claiming stronger tail or fixed-threshold bounds that imply it: Leen, fourier_wren Paper 7, and Parzy Part XIV; proofs not verified here).**"
     - name: "collatz_raw_natural_density_one"
       informal: "**Companion Collatz formalization (raw classical Collatz map, limit statement only, no convergence rate; no priority claimed).**"
     - name: "ouroboros_shortcut_natural_density_one"

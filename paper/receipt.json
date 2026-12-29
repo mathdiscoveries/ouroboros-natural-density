@@ -4164,5 +4164,11 @@
       ]
     }
   },
-  "omitted_internal_source_files": 1
+  "omitted_internal_source_files": 1,
+  "mode": "comment_only_certified",
+  "comment_only_certified_from": {
+    "accepted_sources_sha256": [
+      "b637bdb7cdba517420bdc0c422f0a49c7f86565a7ca8d111b9f2b674b5768a0a"
+    ]
+  }
 }

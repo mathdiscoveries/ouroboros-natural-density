@@ -4,7 +4,7 @@
   "claims": [
     {
       "claim_id": "thm_collatz",
-      "informal_statement": "**Companion Collatz formalization (classical Collatz shortcut map, limit statement only, no convergence rate; no priority claimed, building on Tao 2022 alongside thirteen 2026 preprints/Lean repositories claiming the statement).**",
+      "informal_statement": "**Companion Collatz formalization (classical Collatz shortcut map, limit statement only, no convergence rate; no priority claimed, building on Tao 2022 alongside fourteen 2026 preprints and public Lean/software releases that claim or imply the statement — eleven claiming it directly: Mazur, Allikvere, Al-Jammas-Kolpakov-Luo, Nashida 22986671 and 22986678, fourier_wren Paper 6, Parzy Part XI, moreisee, Petojević-Tamura, Chuhadar, and Pang; and three claiming stronger tail or fixed-threshold bounds that imply it: Leen, fourier_wren Paper 7, and Parzy Part XIV; proofs not verified here).**",
       "lean_theorem": "NaturalDensityOne.collatz_shortcut_natural_density_one",
       "lean_statement_sha256": "383c4f78ea5030ddd5e28106f5bcf4e03419b0b2699256bc53d4155d1651dbed",
       "fidelity": "exact",
