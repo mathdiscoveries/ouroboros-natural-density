@@ -15,7 +15,7 @@ classification:
   msc2020: ["11B37", "11B05", "37P99"]
 
 sources:
-  - title: "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)"
+  - title: "Natural Density One for Almost Bounded Decimal Last-Digit Orbits, with a Lean 4 Formalization of the Collatz Case"
     authors:
       - "Tyler B. Hughes"
     id: "https://mathdiscoveries.org/results/ouroboros-natural-density"
@@ -58,19 +58,19 @@ sources:
       - "O. Vasilyev"
     id: "https://arxiv.org/abs/2611.10311"
     type: paper
-    location: "arXiv:2611.10311 (2026-11-10). https://arxiv.org/abs/2611.10311"
+    location: "arXiv:2611.10311v1 (2026-11-06). https://arxiv.org/abs/2611.10311"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual background preprint (2026-11-10) on generalized T_S Collatz-type maps with no density-one orbit-minimum statement (not formalized here)."
+    note: "Contextual background preprint (submitted 2026-11-06; not formalized here) on the maps T_S of Collatz type. Its Theorem 4.1(a) gives, for drift delta(S) < 0 and every c > 1 + delta/2, a density-one set of starts whose orbit contains a number below n^c (stated for odd starts and extended there to all starts). Descent below every divergent threshold is posed there as an open problem, in logarithmic density (Problem 9.9)."
   - title: "Up or down at every integer: Collatz-type maps of arbitrary sets and the up-down graph"
     authors:
       - "O. Vasilyev"
     id: "https://arxiv.org/abs/2611.20344"
     type: paper
-    location: "arXiv:2611.20344v2 (2026-11-16). https://arxiv.org/abs/2611.20344"
+    location: "arXiv:2611.20344v2 (2026-11-18). https://arxiv.org/abs/2611.20344"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual background preprint (2026-11-16, v2) on generalized Collatz-type maps and up-down graph structure with no density-one orbit-minimum statement (not formalized here)."
+    note: "Contextual background preprint (v1 2026-11-16, v2 2026-11-18; not formalized here) on the maps T_S of arbitrary sets and the up-down graph. Its Theorem 5.9(a) gives, for S periodic modulo 2^k with pi_C(S) < log_3 2 for every closed class C of its residue graph, a density-one set of x with T_S^t(x) < x for some t >= 1. The theorem gives this particular threshold, the starting value, and does not assert descent for every divergent threshold."
   - title: "Natural-density almost-bounded Collatz orbits in logarithmic time"
     authors:
       - "L. Mazur"
@@ -99,7 +99,7 @@ sources:
     location: "HAL preprint hal-05716421 (2026-08-13). https://hal.science/hal-05716421"
     relationship: other
     author_endorsement: not-contacted
-    note: "Prior HAL preprint (2026-08-13) whose abstract claims natural-density almost-boundedness for every threshold tending to infinity. Judged on HAL API metadata/abstract only (full text not read; proof not verified here); no priority is claimed for the Collatz half."
+    note: "Prior HAL preprint (2026-08-13) whose abstract claims natural-density almost-boundedness for every threshold tending to infinity. Judged on HAL API metadata/abstract only (full text not read; proof not verified here); no priority is claimed for the Collatz half. Published/alternate record: doi:10.2139/ssrn.7434138."
   - title: "A power-saving bound, uniform in the endpoint, for Collatz orbits that stay above a fixed barrier"
     authors:
       - "H. Nashida"
@@ -144,7 +144,7 @@ sources:
     location: "Zenodo preprint Part XI (2026-11-22). https://doi.org/10.5281/zenodo.24449651"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (Part XI, 2026-11-22) claiming full natural density for almost-bounded orbits under gcd(a_u, d) = 1 (Cor. 5.1 covers compressed Collatz; the gcd hypothesis excludes the decimal last-digit map where a_u = 5). Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (Part XI, 2026-11-22) claiming full natural density for almost-bounded orbits (Theorem 1.2) under gcd(a_u, d) = 1 and contraction on average, prod a_u < d^d (Cor. 5.1 covers compressed Collatz; the gcd hypothesis excludes the decimal last-digit map where a_u = 5). Proof not verified here; no priority is claimed for the Collatz half."
   - title: "Polynomial Natural-Density Extinction of Exceptional Orbits in Generalized [ax+b] RCWA Systems via Weighted Kronecker-Lasota-Yorke Operators"
     authors:
       - "B. Parzy"
@@ -153,7 +153,7 @@ sources:
     location: "Zenodo preprint Part XIV (2026-11-28). https://doi.org/10.5281/zenodo.24628514"
     relationship: independently-proves
     author_endorsement: not-contacted
-    note: "Prior Zenodo preprint (Part XIV, 2026-11-28) whose Theorems 1.2-1.3 claim a stronger power-saving natural-density bound for orbits staying above a sufficiently large fixed threshold in coprime-multiplier generalized [ax+b] RCWA systems (implying both selected classical Collatz limits since every divergent f -> infinity eventually exceeds any fixed bound and raw orbits contain shortcut iterates; the coprime-multiplier hypothesis excludes the decimal last-digit map where gcd(5, 10) != 1). Proof not verified here; no priority is claimed for the Collatz half."
+    note: "Prior Zenodo preprint (Part XIV, 2026-11-28) whose Theorems 1.2-1.3 claim a stronger power-saving natural-density bound for orbits staying above a sufficiently large fixed threshold in generalized [ax+b] RCWA systems with coprime multipliers, contraction on average (prod a_u < d^d), max a_u > d and a spectral condition rho_K(s) < 1 for some K >= 1 and 0 < s < s_crit, which Theorem 1.3 claims for the 3x+1 shortcut map from a computer enumeration modulo 2^28 (implying both selected classical Collatz limits since every divergent f -> infinity eventually exceeds any fixed bound and raw orbits contain shortcut iterates; the coprime-multiplier hypothesis excludes the decimal last-digit map where gcd(5, 10) != 1). Proof not verified here; no priority is claimed for the Collatz half."
   - title: "collatz-conjecture-lean"
     authors:
       - "moreisee"
@@ -209,7 +209,7 @@ sources:
     location: "arXiv:2609.33018v1 (2026-09-26). https://arxiv.org/abs/2609.33018"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual background proving logarithmic density one (Theorem 5 / Theorem 67; never natural density) under the Dimension Constraint (p - 1)^2 rho_H^d < 1, which fails for the decimal shortcut map (p = 10, d = 1, rho_H = 945/1024, 81 * 945/1024 > 1)."
+    note: "Contextual background proving logarithmic density one (Theorem 5; never natural density) for proper integral Lambda-Hydra maps under four hypotheses (MH1 rho_H < 1; MH2 expansion of every multiplier at one common prime ideal dividing Lambda; MH3 the Dimension Constraint (p - 1)^2 rho_H^d < 1; MH4 each multiplier a scalar of Lambda-valuation at most -1 times a Lambda-adic isometry). MH3 fails for the decimal shortcut map (p = 10, d = 1, rho_H = 945/1024, 81 * 945/1024 > 1)."
   - title: "Exact ascent densities and primitive cycles for generalized Collatz maps"
     authors:
       - "M. Campari"
@@ -218,7 +218,7 @@ sources:
     location: "Zenodo preprint (2026-12-05). https://doi.org/10.5281/zenodo.24877789"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual background (DataCite/Zenodo record; full PDF not read) studying generalized Collatz densities under coprimality assumptions (gcd = 1), which excludes the decimal map at odd digit 5."
+    note: "Contextual background, not formalized in this package (DataCite/Zenodo record and abstract read; full PDF not read; the abstract reports that all its statements are verified in Lean 4). Treats maps (a_r n + b_r)/m on n = r (mod m) with m >= 2, a_r >= 1, b_r >= 0 (arbitrary integral data, with no coprimality hypothesis), a class that contains the decimal last-digit maps, and gives the exact natural density of the fixed-time ascent sets {n : T^k(n) >= n}; its abstract states no result on descent below a diverging threshold."
   - title: "A density estimate for the 3x+1 problem"
     authors:
       - "I. Korec"
@@ -245,16 +245,16 @@ sources:
     location: "Zenodo preprint v4.0.2 (2026-10-04). https://doi.org/10.5281/zenodo.23132901"
     relationship: background
     author_endorsement: not-contacted
-    note: "Background Lean 4 formalization (PALOMAR-2026-08-26-000005) proving natural density one for the polylogarithmic threshold (log n)^(A_FP) U(n) and explicitly disclaiming arbitrary diverging thresholds."
+    note: "Background Lean 4 formalization (PALOMAR-2026-08-26-000005) proving natural density one for the polylogarithmic threshold (log n)^(A_FP) U(n), with any positive U tending to infinity, and explicitly disclaiming arbitrary diverging thresholds."
   - title: "On the Collatz general problem qn+1"
     authors:
       - "R. Santos"
     id: "https://arxiv.org/abs/2005.00346"
     type: paper
-    location: "arXiv:2005.00346v3 (2020). https://arxiv.org/abs/2005.00346"
+    location: "arXiv:2005.00346v3 (v3 of 2021-01-07; first posted 2020-04-30). https://arxiv.org/abs/2005.00346"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual literature-search record (2020) on generalized qn+1 maps whose abstract asserts a probabilistic-model argument for Collatz convergence. Abstract read only; full text not read, claim not verified, and not cited as an established result."
+    note: "Contextual literature-search record (first posted 2020; v3 of 2021-01-07) on generalized qn+1 maps whose abstract asserts a probabilistic-model argument for Collatz convergence. Abstract read only; full text not read, claim not verified, and not cited as an established result."
   - title: "An Extension of the Collatz Conjecture modulo 2^p+2^q"
     authors:
       - "A. Bouhamidi"
@@ -263,7 +263,7 @@ sources:
     location: "arXiv:2601.06208v1 (2026). https://arxiv.org/abs/2601.06208"
     relationship: background
     author_endorsement: not-contacted
-    note: "Contextual literature-search record (2026) proposing a different base-10 last-digit rule with no density statement. Abstract read only; full text not read and distinct from the decimal map in this package."
+    note: "Contextual literature-search record (2026) whose abstract proposes a conjecture for a different base-10 last-digit rule and states no density result. Abstract read only; full text not read and distinct from the decimal map in this package."
   - title: "All orbits of the collatz map attain the trivial cycle 4 2 1"
     authors:
       - "D. Motimba"
@@ -273,6 +273,51 @@ sources:
     relationship: background
     author_endorsement: not-contacted
     note: "Contextual literature-search record (posted-content, 2025-12-18) whose title claims the Collatz conjecture. Crossref metadata read only; full text not read, claim not verified, and not cited as an established result."
+  - title: "Resonance and instability in divisor-perturbed Collatz maps: cycles, parity statistics and denominator escape"
+    authors:
+      - "Russell Beale"
+    id: "arXiv:2612.31378"
+    type: paper
+    location: "https://arxiv.org/abs/2612.31378"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Iterates of Number Theoretic Functions with Periodic Rational Coefficients (Generalization of the 3 x + 1 Problem)"
+    authors:
+      - "G. Venturini"
+    id: "doi:10.1002/sapm1992863185"
+    type: paper
+    location: "https://doi.org/10.1002/sapm1992863185"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "On a Generalization of the 3x+ 1 Problem"
+    authors:
+      - "G. Venturini"
+    id: "doi:10.1006/aama.1996.0496"
+    type: paper
+    location: "https://doi.org/10.1006/aama.1996.0496"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Stationary drift and division frequencies for generalized Syracuse maps with several dividing primes"
+    authors:
+      - "Juan Moreno Borrallo"
+    id: "doi:10.13140/rg.2.2.25201.03689"
+    type: paper
+    location: "https://doi.org/10.13140/rg.2.2.25201.03689"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "A Markov process underlying the generalized Syracuse algorithm"
+    authors:
+      - "G. Leigh"
+    id: "doi:10.4064/aa-46-2-125-143"
+    type: paper
+    location: "https://doi.org/10.4064/aa-46-2-125-143"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations:
   - id: "https://github.com/mathdiscoveries/the-ouroboros-conjecture"

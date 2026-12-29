@@ -46,11 +46,11 @@ No priority is claimed for the Collatz natural-density-one statement; our contri
 - **H. Nashida (2026-09-27, r5),** Zenodo `10.5281/zenodo.22986678`: Theorem 1.1 and Corollary 1.3(ii) claim natural density one for single-multiplier generalized Collatz maps with a Lean 4 formalization taking `MatveevHyp` as an explicit hypothesis (excludes the variable-multiplier decimal map; proof not verified here).
 - **D. Leen (2026-10-09, v2),** Zenodo `10.5281/zenodo.23269488`: claims a quantitative natural-density tail bound for the Collatz orbit minimum implying the `f → ∞` statement (proof not verified here).
 - **fourier_wren (2026-10-19 / 2026-10-22, Paper 6; 2026-10-28, Paper 7),** rStation: claims natural-density-one almost-boundedness via a key renewal theorem (Paper 6) and a uniform `Syr_min(N)` tail bound (Paper 7) (proofs not verified here).
-- **B. Parzy (2026-11-22, Part XI),** Zenodo `10.5281/zenodo.24449651`: claims full natural density for `E_f` under `gcd(a_u, d) = 1`, covering compressed Collatz in Cor. 5.1 (proof not verified here).
+- **B. Parzy (2026-11-22, Part XI),** Zenodo `10.5281/zenodo.24449651`: claims full natural density for `E_f` under `gcd(a_u, d) = 1` and contraction on average (`prod a_u < d^d`), covering compressed Collatz in Cor. 5.1 (proof not verified here).
 - **moreisee (2026-11-26),** GitHub `moreisee/collatz-conjecture-lean`: posts Lean theorem `tao_remark_1_16_natural_density` (statement read; proof route not checked or verified here).
 - **A. Petojević and S. Tamura (2026-11-29, v1),** `arXiv:2611.39424`: Corollary 12.27 claims natural density one for every `f → ∞` via coalescence and Tao's theorem (proof not verified here).
 - **B. Chuhadar (2026-12-04 v1 `10.5281/zenodo.24836748`; 2026-12-07 v2 `10.5281/zenodo.24915806`),** Zenodo: posts a zero-Mathlib Lean 4.36.0 formalization claiming natural density one for almost-bounded Collatz orbits avoiding Baker's theorem (proof not verified here).
-- **I. Pang (2026-12-07 v1.0.0 `10.5281/zenodo.24926984`; 2026-12-09 v1.1.0 `10.5281/zenodo.25018129`),** Zenodo: posts Lean 4 formalization `CollatzSynthesis.unconditional_collatz_natural_density_one` (statement read from Zenodo record; proof route not checked or verified here).
+- **I. Pang (2026-12-07 v1.0.0 `10.5281/zenodo.24926984`; 2026-12-10 v1.1.0 `10.5281/zenodo.25018129`, registered 2026-12-09),** Zenodo: posts Lean 4 formalization `CollatzSynthesis.unconditional_collatz_natural_density_one` (statement read from Zenodo record; proof route not checked or verified here).
 
 This library implements the classical Collatz case via all-orders finite tagged `3`-adic Fourier decay and one-sided strong-Markov comparison on harmonic windows, using the same four-stage framework adapted in `OuroborosNaturalDensity/` to the decimal last-digit map.
 
@@ -58,7 +58,7 @@ This library implements the classical Collatz case via all-orders finite tagged 
 
 ## Verification & Reproducibility
 
-- **Files:** 19 modules under `ClassicalNaturalDensity/` + root `ClassicalNaturalDensity.lean` + `ClassicalNaturalDensity/Verify.lean` (**15,049 lines**, **204 direct `#print axioms` queries** in `ClassicalNaturalDensity/Verify.lean`, matching the same `204` classical entries in `OuroborosNaturalDensity/Verify.lean`; definitions such as `Tcl`, `colRaw`, and `colMin` enter the axiom audit transitively through the queried theorems).
+- **Files:** 19 modules under `ClassicalNaturalDensity/` + root `ClassicalNaturalDensity.lean` + `ClassicalNaturalDensity/Verify.lean` (**15,239 lines**: 14,972 in the 19 modules, 26 in the root file and 241 in `Verify.lean`; **204 direct `#print axioms` queries** in `ClassicalNaturalDensity/Verify.lean`, matching the same `204` classical entries in `OuroborosNaturalDensity/Verify.lean`; definitions such as `Tcl`, `colRaw`, and `colMin` enter the axiom audit transitively through the queried theorems).
 - **Build and Lean kernel replay:**
   ```bash
   lake build ClassicalNaturalDensity

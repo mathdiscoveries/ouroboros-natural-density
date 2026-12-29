@@ -112,6 +112,26 @@
       "identifier": "https://doi.org/10.33774/coe-2025-z482f",
       "relation": "references",
       "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.1002/sapm1992863185",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/aama.1996.0496",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.13140/rg.2.2.25201.03689",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.4064/aa-46-2-125-143",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Generated and checked by AI systems. Headline result: decimal last-digit Ouroboros map natural-density-one almost-boundedness strengthening descent below n in The Ouroboros Conjecture (doi:10.5281/zenodo.24673248; not found in the companion archive's 2026-12-10 search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled here); companion classical Collatz formalization carries no priority claim. 4 theorem targets (0 definition targets) selected in comparator.json against Challenge.lean (which intentionally holds 4 sorry specification placeholders); local receipt checked 8 specification declarations against an internal audit-only specification module (omitted from the standalone export). Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean, 204 matching direct queries in ClassicalNaturalDensity/Verify.lean) use zero sorry, zero native_decide, and standard axioms only, with Lean v4.35.0 leanchecker --fresh and leanchecker-paranoid --fresh kernel replays logged in OuroborosNaturalDensity/leanchecker.log (commands, exit codes 0, and runtimes; without digest binding inside the log itself). Independent Palomar Comparator replay is pending submission. No human mathematician has yet refereed the proof."
