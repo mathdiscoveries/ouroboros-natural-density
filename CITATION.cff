@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 type: software
 message: "If you use or cite this Lean 4 formalization, please cite it using the metadata below."
-title: "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)"
+title: "Natural Density One for Almost Bounded Decimal Last-Digit Orbits (with Collatz Formalization)"
 authors:
   - family-names: "Hughes"
     given-names: "Tyler B."

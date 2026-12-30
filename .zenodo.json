@@ -5,7 +5,7 @@
       "orcid": "0000-0001-6221-9014"
     }
   ],
-  "title": "Almost-Bounded Orbits in Natural Density for the Decimal Last-Digit Ouroboros Map (with a Lean 4 Formalization for Classical Collatz)",
+  "title": "Natural Density One for Almost Bounded Decimal Last-Digit Orbits (with Collatz Formalization)",
   "description": "Lean 4 (v4.35.0) + Mathlib formalization whose headline result proves that almost all positive integers (in natural density) have almost-bounded orbits under the decimal last-digit Ouroboros map (T10 and F10: for every f -> infinity, natural density one of n reach an iterate <= f(n)), strengthening the earlier density-one descent below the starting value in The Ouroboros Conjecture (doi:10.5281/zenodo.24673248, reusing its five-state fractional-moment certificate in Stage1Moment.lean) to every divergent threshold (whereas Parzy, Petojević-Tamura, and Gonçalves-Greenfeld-Madrid exclude the decimal map; not found in the companion archive's 2026-12-10 prior-work search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled in this standalone Lean export). The decimal proof adapts the same four-stage analytic framework used for the classical Collatz route (reversed Markov moments, finite tagged Fourier decay via offset-difference loop pairs, geometric modulus-cut fine-residue elimination for k >= 600, and a strong-Markov harmonic-window ladder) to 5-state base-10 odd-digit transitions and {3, 5, 7}-smooth products. The package also includes a Lean 4 formalization of the corresponding classical Collatz (3x + 1, shortcut and raw) natural-density-one statement with no claim of priority (fourteen 2026 preprints and software/Lean releases also claim or imply the Collatz statement; their proofs were not verified here). Universal convergence remains open. Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean, 204 matching direct queries in ClassicalNaturalDensity/Verify.lean, 34 Sanity.lean theorems) use zero sorry, zero native_decide, and standard axioms only; Challenge.lean intentionally holds 4 sorry placeholders per the Palomar Comparator interface. Lean v4.35.0 leanchecker --fresh and leanchecker-paranoid --fresh kernel replay commands, exit codes (0), and runtimes are reported from a private replay log omitted from the public export; the companion paper's public replay summary at https://mathdiscoveries.org/results/ouroboros-natural-density records only local_build_replay: local_build_completed with empty checks (not bundled in this standalone Lean export). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/ouroboros-natural-density",
   "upload_type": "software",
   "access_right": "open",
@@ -132,6 +132,61 @@
       "identifier": "https://doi.org/10.4064/aa-46-2-125-143",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://www.proofatlas.ai/papers/natural-density-log-time-collatz/Mazur_Natural_Density_Collatz_Orbits_in_Logarithmic_Time_v2.pdf",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://hal.science/hal-05716421",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://rstation.ai/problems/collatz/papers/6",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://rstation.ai/problems/collatz/papers/7",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/moreisee/collatz-conjecture-lean",
+      "relation": "references",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2609.33018",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "http://dml.cz/dmlcz/133225",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2402.03276",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2005.00346",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2601.06208",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2612.31378",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Generated and checked by AI systems. Headline result: decimal last-digit Ouroboros map natural-density-one almost-boundedness strengthening descent below n in The Ouroboros Conjecture (doi:10.5281/zenodo.24673248; not found in the companion archive's 2026-12-10 search log at https://mathdiscoveries.org/results/ouroboros-natural-density, not bundled here); companion classical Collatz formalization carries no priority claim. 4 theorem targets (0 definition targets) selected in comparator.json against Challenge.lean (which intentionally holds 4 sorry specification placeholders); local receipt checked 8 specification declarations against an internal audit-only specification module (omitted from the standalone export). Solution.lean and the audited libraries (654 direct #print axioms queries in OuroborosNaturalDensity/Verify.lean, 204 matching direct queries in ClassicalNaturalDensity/Verify.lean) use zero sorry, zero native_decide, and standard axioms only, with Lean v4.35.0 leanchecker --fresh and leanchecker-paranoid --fresh kernel replay details (commands, exit codes 0, and runtimes; without digest binding inside the log itself) reported from a private replay log omitted from the public export, while the companion paper's public replay summary at https://mathdiscoveries.org/results/ouroboros-natural-density records only local_build_replay: local_build_completed with empty checks (not bundled in this standalone Lean export). Independent Palomar Comparator replay is pending submission. No human mathematician has yet refereed the proof."
