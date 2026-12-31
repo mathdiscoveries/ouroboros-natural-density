@@ -26,8 +26,8 @@ Pure-kernel Lean 4 formalization (standard Lean axioms only) of:
 2. **Headline Unconditional Theorem (`classical_collatz_natural_density_one`):**
    For every `f : ℕ → ℝ` with `f(n) → +∞`, the set `{n ≥ 1 : colMin n < f n}` has natural density `1`
    along ALL `N : ℕ` (the natural-density upgrade of Tao (2022) Theorem 1.3 discussed in Remark 1.16;
-   as noted in Tao's Remark 1.4, almost-bounded orbits for divergent `f(n) → ∞` remain far from the
-   Collatz conjecture, which requires a fixed constant bound in place of `f`).
+   Tao's Remark 1.4 asks about a fixed bound in logarithmic density, whereas here `f` tends to `+∞`
+   and a set of natural density zero may be exceptional).
 3. **Raw Unaccelerated Collatz & `Filter.Tendsto` Corollaries:**
    `classical_collatz_raw_natural_density_one` (for `colRaw n := if n % 2 = 0 then n / 2 else 3*n + 1`)
    and `Filter.Tendsto ... Filter.atTop (nhds 0)` wrappers for both `colMin` and `colMinRaw`.
@@ -1145,8 +1145,8 @@ theorem cl_all_orders_tagged_fourier_decay : ClAllOrdersTaggedFourierDecay := by
     `#({n ∈ [1, N] : f n ≤ colMin n}) / N ≤ ε`.
 
     This is the natural-density upgrade of Tao (2022) Theorem 1.3 discussed in Remark 1.16.
-    As noted in Tao's Remark 1.4, almost-boundedness for divergent `f(n) → ∞` does not resolve
-    the Collatz conjecture (which requires a fixed constant bound in place of `f`).
+    Tao's Remark 1.4 asks about a fixed bound in logarithmic density. Here `f` tends to `+∞` and
+    a set of natural density zero may be exceptional.
 
     Unconditional pure-kernel Lean 4 theorem (zero `sorry`, zero custom axioms,
     standard Lean axioms only: `propext`, `Classical.choice`, `Quot.sound`). -/

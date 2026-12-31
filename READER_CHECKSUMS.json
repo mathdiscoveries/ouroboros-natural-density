@@ -4,11 +4,302 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "58f33ba5399cc274f9f0d29ea001dc522191b45d234f11f449db916903758e5d",
+      "source_sha256": "0c1c1ed1af22c64220d30f2697d1e803bbfc44f30419b3f4593450be8925fd00",
       "source_lines": 138,
-      "reader_sha256": "3f8384a024c7dab3d1e4b8c4ea0508c940ef58875fb0a7c70eeab35af8c848b1",
+      "reader_sha256": "807d7e0826f4034885cff9dcfcdb6fce071d6b352c692bda8653bf3652b9c7a6",
       "reader_lines": 193,
       "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "ClassicalNaturalDensity/ClassicalComparison.lean",
+      "source_sha256": "a4dc0c66663b0573cb78dafad50a89fb2a1faa84425769c5e17921f1ec0c14a9",
+      "source_lines": 761,
+      "reader_sha256": "a4dc0c66663b0573cb78dafad50a89fb2a1faa84425769c5e17921f1ec0c14a9",
+      "reader_lines": 761,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "b72eee954b3de35057d5bcc238cc0faab322d80fa698acdf77b401eb238f2d04",
+      "dossier_code_sha256": "d8d2a4abdc8e13793bfaded0b7dbc1d4c57c6b55df50fd391603b6e48516d5e6",
+      "dossier_doc_slots": [
+        [
+          5,
+          false,
+          "mod_doc"
+        ],
+        [
+          5,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          53,
+          false,
+          "decl_doc"
+        ],
+        [
+          87,
+          false,
+          "decl_doc"
+        ],
+        [
+          177,
+          false,
+          "decl_doc"
+        ],
+        [
+          190,
+          false,
+          "decl_doc"
+        ],
+        [
+          237,
+          false,
+          "decl_doc"
+        ],
+        [
+          498,
+          false,
+          "decl_doc"
+        ],
+        [
+          694,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "ClassicalNaturalDensity/ClassicalFourier.lean",
+      "source_sha256": "7c2767bde727a71ecba679dbc571ee15cced15c3f38679a1b5e3a22025187276",
+      "source_lines": 1253,
+      "reader_sha256": "7c2767bde727a71ecba679dbc571ee15cced15c3f38679a1b5e3a22025187276",
+      "reader_lines": 1253,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "25a0f49b85163201850eae5295aa34240efddc728ae49afc34796074de542404",
+      "dossier_code_sha256": "476ff04b7913c6b4b52e9e75edeadcd1bb23bdcaa56b8cb1bbffc2aa568f7457",
+      "dossier_doc_slots": [
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "mod_doc"
+        ],
+        [
+          7,
+          false,
+          "decl_doc"
+        ],
+        [
+          43,
+          false,
+          "decl_doc"
+        ],
+        [
+          98,
+          false,
+          "decl_doc"
+        ],
+        [
+          225,
+          false,
+          "decl_doc"
+        ],
+        [
+          316,
+          false,
+          "mod_doc"
+        ],
+        [
+          316,
+          false,
+          "decl_doc"
+        ],
+        [
+          358,
+          false,
+          "decl_doc"
+        ],
+        [
+          436,
+          false,
+          "decl_doc"
+        ],
+        [
+          606,
+          false,
+          "decl_doc"
+        ],
+        [
+          701,
+          false,
+          "decl_doc"
+        ],
+        [
+          779,
+          false,
+          "mod_doc"
+        ],
+        [
+          779,
+          false,
+          "decl_doc"
+        ],
+        [
+          810,
+          false,
+          "decl_doc"
+        ],
+        [
+          1054,
+          false,
+          "decl_doc"
+        ],
+        [
+          1060,
+          false,
+          "mod_doc"
+        ],
+        [
+          1060,
+          false,
+          "decl_doc"
+        ],
+        [
+          1062,
+          false,
+          "decl_doc"
+        ],
+        [
+          1064,
+          false,
+          "decl_doc"
+        ],
+        [
+          1071,
+          false,
+          "decl_doc"
+        ],
+        [
+          1079,
+          false,
+          "decl_doc"
+        ],
+        [
+          1085,
+          false,
+          "decl_doc"
+        ],
+        [
+          1105,
+          false,
+          "decl_doc"
+        ],
+        [
+          1118,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "OuroborosNaturalDensity/Main.lean",
+      "source_sha256": "94745812eb376427917589663232f29157499185106331eaffff4e8326e4ae05",
+      "source_lines": 229,
+      "reader_sha256": "94745812eb376427917589663232f29157499185106331eaffff4e8326e4ae05",
+      "reader_lines": 229,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "e49ead721656da05ab2187aaede8ffe05401769e346900a53f01ceb516e4beb5",
+      "dossier_code_sha256": "ba765ff3e6921c5f192a12ec2a586ad7443b5287c0d15bb6920cadfaa0b6fd42",
+      "dossier_doc_slots": [
+        [
+          4,
+          false,
+          "mod_doc"
+        ],
+        [
+          6,
+          false,
+          "decl_doc"
+        ],
+        [
+          8,
+          false,
+          "decl_doc"
+        ],
+        [
+          10,
+          false,
+          "decl_doc"
+        ],
+        [
+          12,
+          false,
+          "decl_doc"
+        ],
+        [
+          14,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "mod_doc"
+        ],
+        [
+          30,
+          false,
+          "mod_doc"
+        ],
+        [
+          31,
+          false,
+          "decl_doc"
+        ],
+        [
+          72,
+          false,
+          "mod_doc"
+        ],
+        [
+          72,
+          false,
+          "decl_doc"
+        ],
+        [
+          75,
+          false,
+          "decl_doc"
+        ],
+        [
+          99,
+          false,
+          "decl_doc"
+        ],
+        [
+          122,
+          false,
+          "mod_doc"
+        ],
+        [
+          123,
+          false,
+          "decl_doc"
+        ],
+        [
+          133,
+          false,
+          "decl_doc"
+        ]
+      ]
     },
     {
       "path": "OuroborosNaturalDensity/Stage3Markov.lean",
@@ -319,31 +610,31 @@
       "path": "OuroborosNaturalDensity/fidelity.json",
       "source_sha256": "a73db594e30b4b3261432fc8b1b454b79488731abc09d335b123e9aebb86bc90",
       "source_lines": 127,
-      "reader_sha256": "b9d09f921de7388ecb32d958577e6586d5cd5aab59fde20db4b02b3b49c2fef1",
+      "reader_sha256": "75dcfb8051daaab199087bdf1104b8f964d1440b128f207034fb6385121881d4",
       "reader_lines": 106,
       "summary": "standalone reader metadata export; shipped source digests recomputed; reader prose normalized"
     },
     {
       "path": "OuroborosNaturalDensity/receipt.json",
-      "source_sha256": "f07bfe66ca389b07133d04b15c879e675f88ac5e78cd9e557884fc28f7d5e0f7",
-      "source_lines": 4682,
-      "reader_sha256": "e7f563b82f32bdf49f47ddfbb6ccbbaa6ed0a81877e7fc96467cdb0b6691411c",
+      "source_sha256": "726262876acbb4f31d88c61f57eb1c6676590afe7a84019dc7116f6802d17cb6",
+      "source_lines": 4684,
+      "reader_sha256": "caab522bfa043bb34a11c5f672bac05a839cbd4465f736db6c44aa5b65112dc9",
       "reader_lines": 4174,
       "summary": "standalone reader metadata export; shipped source digests recomputed"
     },
     {
       "path": "README.md",
-      "source_sha256": "941a0dc52ff4562693b16ef1ab0197cb8ce4ff5773225eea48b2068830b64980",
+      "source_sha256": "a8445313091f5c9780a254b417931f40290bc3adfad20d64c3675ab975c2f329",
       "source_lines": 77,
-      "reader_sha256": "a114403baca365333b8d95beb8d961cf0ef00904259a2ac1410bba2c11bcd189",
+      "reader_sha256": "6500138ff740f52787caa09b61d02e1bd838b8d4addb08392b40218444fee5a0",
       "reader_lines": 79,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "b2490686b93bb0ba32599931928f8e0b4f5e0fd6f8ae87199e7fffb63a9e660b",
+      "source_sha256": "eb2cff28c894754f1aa561aba6dff6730e615b9798d02a11b24ace418d440824",
       "source_lines": 391,
-      "reader_sha256": "f6892a0799bae484e7b8c926c8699572f16c0eb9d2fb031dd997630c472cfc65",
+      "reader_sha256": "78b0415ae1c8d1daa0002af343924a960b030d1b4ea44e6c83a5913be5e626c4",
       "reader_lines": 389,
       "summary": "standalone reader metadata export"
     }

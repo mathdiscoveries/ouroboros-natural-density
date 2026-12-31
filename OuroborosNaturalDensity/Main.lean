@@ -27,9 +27,9 @@ Each theorem says: for every `f : ℕ → ℝ` tending to `+∞`, the proportion
 `1`. The challenge statements live in `Challenge.lean`. The shipped local
 receipt checked all eight specification declarations (four theorem types and
 four map definitions) against an internal audit-only specification module
-(omitted from the standalone export); external Palomar Comparator checking of
-`Solution.lean` against `Challenge.lean` (`4` theorem targets, `0` definition
-targets in `comparator.json`) remains pending submission.
+(omitted from the standalone export); external Palomar Comparator checking of `Solution.lean`
+against `Challenge.lean` (`4` theorem targets, `0` definition targets in `comparator.json`) remains
+pending submission for this export; an earlier version is registered as `PALOMAR-2026-12-13-000027`.
 -/
 
 namespace NaturalDensityOne

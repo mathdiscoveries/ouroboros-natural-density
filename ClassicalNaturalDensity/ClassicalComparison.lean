@@ -25,9 +25,9 @@ Pure-kernel Lean 4 formalization (standard Lean axioms only) completing Message 
    For EVERY `f : ℕ → ℝ` with `Filter.Tendsto f Filter.atTop Filter.atTop`, conditional on
    `hFourier : ClAllOrdersTaggedFourierDecay`, the natural density of `{n ∈ [1, N] | f n ≤ colMin n}`
    tends to `0` as `N → ∞` along ALL `N : ℕ` (the natural-density upgrade discussed in Tao (2022)
-   Remark 1.16, upgrading Tao's logarithmic-density Theorem 1.3; as noted in Tao's Remark 1.4,
-   almost-boundedness for divergent `f(n) → ∞` does not resolve the Collatz conjecture, which
-   requires a fixed constant in place of `f`).
+   Remark 1.16, upgrading Tao's logarithmic-density Theorem 1.3; Tao's Remark 1.4 asks
+   about a fixed bound in logarithmic density, whereas here `f` tends to `+∞` and a set of natural
+   density zero may be exceptional).
 -/
 
 /-- Helper: `x^(-1/250) ≤ (log x)^(-1/3)` for all `x ≥ exp (10^9)`. -/

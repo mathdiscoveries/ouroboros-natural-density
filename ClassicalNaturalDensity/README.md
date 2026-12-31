@@ -12,14 +12,14 @@
 
 This library formalizes in Lean 4 (with Mathlib, pure-kernel only) that **almost all positive integers (in natural density) have almost-bounded classical Collatz (`3x + 1`) orbits**: for every function `f : ℕ → ℝ` with `f(n) → +∞`, the set `{n ≥ 1 : colMin n < f n}` has natural density `1` along all `N : ℕ`, where `colMin n := sInf {y | ∃ k, Tcl^[k] n = y}` (including `k = 0`) for the shortcut Collatz map `Tcl n := if n % 2 = 0 then n / 2 else (3 * n + 1) / 2`, and identically for `colMinRaw n` under the unaccelerated Collatz map `colRaw n := if n % 2 = 0 then n / 2 else 3 * n + 1`.
 
-**What this does NOT prove:** As noted in Tao (2022) Remark 1.4 (`collatz.tex`, read directly), natural-density-one almost-boundedness for every divergent `f(n) → ∞` does **not** resolve the Collatz conjecture, which requires replacing `f(n) → ∞` by a fixed constant bound (e.g., `colMin n = 1`).
+**Scope.** Tao’s Remark 1.4 asks about a fixed bound in logarithmic density. Here the bound may grow and a set of natural density zero may be exceptional. The Collatz conjecture asks that every positive start reach 1.
 
 ### Headline Theorems (`ClassicalNaturalDensity/ClassicalFourier.lean`)
 
 1. **`ClassicalNaturalDensity.cl_all_orders_tagged_fourier_decay`** (`ClAllOrdersTaggedFourierDecay`):
    Unconditional all-orders finite tagged `3`-adic Fourier decay for classical `3x + 1`, proved via the exact length-2 offset-pair fiber contraction (`clPhiMod`), single-window contraction (`cl_many_large_prephases`), and lexicographic induction on `(a, m)`.
 2. **`ClassicalNaturalDensity.classical_collatz_natural_density_one_of_tagged_decay`** (`ClassicalComparison.lean`):
-   Stages 3–4 conditional natural-density-one theorem taking `hFourier : ClAllOrdersTaggedFourierDecay` as its sole hypothesis.
+   Stages 3–4 conditional natural-density-one theorem taking `hFourier : ClAllOrdersTaggedFourierDecay` as its sole additional hypothesis for a divergent threshold.
 3. **`ClassicalNaturalDensity.classical_collatz_natural_density_one`**:
    Unconditional natural-density-one theorem for `colMin` along all `N : ℕ`:
    ```lean
@@ -38,7 +38,7 @@ This library formalizes in Lean 4 (with Mathlib, pure-kernel only) that **almost
 
 No priority is claimed for the Collatz natural-density-one statement; our contribution in this sibling library is a Lean 4 kernel-checked formalization alongside the headline decimal Ouroboros result. We did not verify the proofs of the fourteen 2026 preprints and public Lean/software releases listed below (eleven claiming the natural-density-one statement directly, plus three — Leen, `fourier_wren` Paper 7, and Parzy Part XIV — claiming stronger tail or fixed-threshold bounds that imply it).
 
-- **T. Tao (2022),** *"Almost all orbits of the Collatz map attain almost bounded values"*, *Forum of Mathematics, Pi* **10**, e12 (arXiv `1909.03562`, `collatz.tex` read directly for Theorem 1.3 and Remarks 1.4, 1.16): proves almost-boundedness in **logarithmic density** (Theorem 1.3), discusses the joint fine-scale mixing route to **natural density** (Remark 1.16), and notes that almost-boundedness for divergent `f(n) → ∞` does not resolve the Collatz conjecture (Remark 1.4).
+- **T. Tao (2022),** *"Almost all orbits of the Collatz map attain almost bounded values"*, *Forum of Mathematics, Pi* **10**, e12 (arXiv `1909.03562`, `collatz.tex` read directly for Theorem 1.3 and Remarks 1.4, 1.16): proves almost-boundedness in **logarithmic density** (Theorem 1.3), discusses the joint fine-scale mixing route to **natural density** (Remark 1.16), and asks about a fixed bound in logarithmic density (Remark 1.4).
 - **L. Mazur (2026-07-21, v2),** *"Natural-density almost-bounded Collatz orbits in logarithmic time"* (ProofAtlas PDF): claims natural-density-one almost-bounded Collatz orbits for every `f → ∞` in logarithmic time and reports Lean 4 checking of the claim chain (proof not verified here).
 - **J. Allikvere (2026-07-22, v2),** Zenodo `10.5281/zenodo.21499244`: claims natural density one of almost-bounded orbits for `3x + 1` (proof not verified here).
 - **H. Al-Jammas, A. Kolpakov, and Y. D. Luo (2026-08-13),** HAL `hal-05716421`: abstract claims natural-density almost-boundedness for every threshold tending to infinity (full text not read; proof not verified here).
@@ -69,4 +69,4 @@ This library implements the classical Collatz case via all-orders finite tagged 
   ```
 - **Axiom & kernel-replay audit:**
   - Every directly queried declaration depends only on standard Lean axioms (`[propext, Classical.choice, Quot.sound]` or a subset thereof): `0 sorryAx`, `0 Lean.ofReduceBool`, `0` custom axioms (`ClassicalNaturalDensity/axioms.out`, SHA-256 `f09a7d9775cd67914770a00293633127ae7ca8a8e81ca4aedf89919b9f824945`).
-  - Lean `v4.35.0` default-kernel `.olean` replay (`lake env leanchecker --fresh ClassicalNaturalDensity`): reported as exit `0`, `555.3s` in a private replay log omitted from the public export (commands, exit codes, and runtimes; without source-revision or build-artifact digest binding inside the log itself); the companion paper's public replay summary (at `https://mathdiscoveries.org/results/ouroboros-natural-density`, not bundled in this standalone Lean export) records only the completion flag (`local_build_replay: "local_build_completed"` with empty `checks: {}`), without individual commands, exit codes, or runtimes.
+  - Lean `v4.35.0` default-kernel `.olean` replay (`lake env leanchecker --fresh ClassicalNaturalDensity`): reported as exit `0`, `555.3s` in a private replay log omitted from the public export (commands, exit codes, and runtimes; without source-revision or build-artifact digest binding inside the log itself); the published repository supplies a short public summary of the replay, the file `local-replay.json` in its `paper` folder, which contains neither the log nor the runtimes.
