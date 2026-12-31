@@ -4,9 +4,9 @@
   "files": [
     {
       "path": ".zenodo.json",
-      "source_sha256": "0c1c1ed1af22c64220d30f2697d1e803bbfc44f30419b3f4593450be8925fd00",
+      "source_sha256": "9144c9e5b037a852e300f4e7c9185d14217c1fc91ca503735efddbb629b9a30e",
       "source_lines": 138,
-      "reader_sha256": "807d7e0826f4034885cff9dcfcdb6fce071d6b352c692bda8653bf3652b9c7a6",
+      "reader_sha256": "ed63a3223247e71d71d662dc9a51a8f7d4eb904f6274feaf806574119d41cd3d",
       "reader_lines": 193,
       "summary": "standalone reader metadata export"
     },
@@ -616,7 +616,7 @@
     },
     {
       "path": "OuroborosNaturalDensity/receipt.json",
-      "source_sha256": "726262876acbb4f31d88c61f57eb1c6676590afe7a84019dc7116f6802d17cb6",
+      "source_sha256": "72560ac53689bf195f94633b58da9d6400d5935d32aea437e463dec7aa95db06",
       "source_lines": 4684,
       "reader_sha256": "caab522bfa043bb34a11c5f672bac05a839cbd4465f736db6c44aa5b65112dc9",
       "reader_lines": 4174,
@@ -624,17 +624,17 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "a8445313091f5c9780a254b417931f40290bc3adfad20d64c3675ab975c2f329",
+      "source_sha256": "19dbee8ac37640a76b47e0876801a1518590ac161f86727caf9c94e3b8b6ae2b",
       "source_lines": 77,
-      "reader_sha256": "6500138ff740f52787caa09b61d02e1bd838b8d4addb08392b40218444fee5a0",
+      "reader_sha256": "96d9f3f663c7d9de2f638e09b95f1e0f38d51f0b41302552a1155bef47d14014",
       "reader_lines": 79,
       "summary": "reader checksum note added"
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "eb2cff28c894754f1aa561aba6dff6730e615b9798d02a11b24ace418d440824",
+      "source_sha256": "41d40d00470378c5bb59523932fc36dd1d5cf9513d04961fd59758d9c5d6eda4",
       "source_lines": 391,
-      "reader_sha256": "78b0415ae1c8d1daa0002af343924a960b030d1b4ea44e6c83a5913be5e626c4",
+      "reader_sha256": "7ba6b4fd905cf8a347413accba9889fe9eee4ee9b471fa5073c279a545ab4c24",
       "reader_lines": 389,
       "summary": "standalone reader metadata export"
     }
